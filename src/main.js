@@ -22,6 +22,7 @@ repeat:'M4 5v6h6M4 11a8 8 0 1 1 1 6',
 bulb:'M9 18q0-2-2-4a7 7 0 1 1 10 0q-2 2-2 4zM10 21h4M12 18v-6m-2-2 2 2 2-2',
 pen:'M4 15L16 3q2-2 5 2v2L9 19l-6 2zM14 5l5 5M4 15l5 4',
 close:'M5 5l14 14M19 5L5 19',undo:'M4 10l6-6M4 10l6 6M5 10h10q8 0 5 7-1 3-6 3',
+sun:'M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.5 1.5m11.2 11.2 1.5 1.5M19.1 4.9l-1.5 1.5M6.4 17.6l-1.5 1.5',
 ball:'M19 12a8.5 8.5 0 1 1-17 0 8.5 8.5 0 1 1 17 0M3 16Q8 7 17 7M6 19Q10 10 18 10M10 20q2-6 9-7M5 6q3 0 6 3M3 9l5 2M16 19q3-2 4 0t3-1M14 5l4-4m0 6 4-3'
 }
 function icon(k,n=22){
@@ -29,7 +30,7 @@ const shape=k==='sq'||k==='rect'
 return `<svg width="${n}" height="${n}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${shape?`<rect x="${k==='sq'?4:1}" y="4" width="${k==='sq'?16:22}" height="16" rx="2" stroke-dasharray="2.2 2.7"/>`:`<path d="${paths[k]}"/>`}</svg>`
 }
 const blank=()=>({r:0,i:0,done:false})
-const fresh=()=>({page:0,square:true,w:'38',h:'38',g:'',v:'',hook:'',yarn:'',sw:'',sh:'',grams:'',mw:'',mh:'',sample:false,test:blank(),piece:blank(),lesson:0,frame:0,assembly:0})
+const fresh=()=>({page:0,square:true,w:'38',h:'38',g:'',v:'',hook:'',yarn:'',sw:'',sh:'',grams:'',mw:'',mh:'',real:'',sample:false,test:blank(),piece:blank(),lesson:0,frame:0,assembly:0})
 const patterns=['Вафельный узор','Шахматка','Платочная вязка','Резинка 1 × 1']
 const projects=patterns.map(()=>fresh())
 let mode=0,previousKnit=1
@@ -41,6 +42,7 @@ if(!projects[mode])mode=0
 previousKnit=mode||Number(localStorage.getItem('petelka.last'))||1
 }catch{}
 let s=projects[mode]
+if(!(s.page>=0&&s.page<4))s.page=0
 function changeMode(id,pattern=false){
 if(id===mode)return
 let page=pattern?0:s.page
@@ -67,6 +69,10 @@ if($('.saved'))$('.saved').innerHTML=saved?icon('cloud',18)+'Сохранено'
 const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;')
 const num=k=>/^\d+([.,]\d+)?$/.test(s[k])?Number(String(s[k]).replace(',','.')):0
 const fmt=n=>Number(n.toFixed(3)).toLocaleString('ru-RU')
+// Russian plural: forms for 1, 2-4 and 5+.
+const plural=(n,forms)=>forms[n%10===1&&n%100!==11?0:n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?1:2]
+const loops=n=>n+' '+plural(n,['петля','петли','петель'])
+const rowsWord=n=>n+' '+plural(n,['ряд','ряда','рядов'])
 const btn=(name,action,cls='',extra='')=>`<button class="${cls}" onclick="${action}" ${extra}>${name}</button>`
 const next=(name,action)=>btn(name+icon('go'),action,'primary')
 const tip=(text,title='Совет для плюшевой пряжи')=>`<div class="tip">${icon('bulb',25)}<div><b>${title}</b>${text}</div></div>`
@@ -78,11 +84,46 @@ stopPlayer();document.body.dataset.mode=mode
 $('header .wrap').innerHTML=`<div class="brand">${icon('ball',43)}Петелька</div><nav aria-label="Этапы">${['Форма','Как вязать','Вяжу','Сборка'].map((t,i)=>btn(icon(['form','book','ball','join'][i])+t,'go('+i+')',s.page===i?'on':'',s.page===i?'aria-current="step"':'')).join('')}</nav>${switcher()}`
 save()
 ;[form,()=>lesson(),()=>work(),()=>assembly()][s.page]()
+keepAwake()
 }
-function go(page){dialog.close();if(!page)s.sample=false;s.page=page;render();window.scrollTo(0,0)}
+// The browser's back button walks through the screens and closes an open
+// dialog. dialogEntry is true while the open dialog owns a history entry.
+let dialogEntry=false
+function go(page){
+let moved=page!==s.page,over=dialog.open&&dialogEntry
+dialogEntry=false
+dialog.close();show(page)
+try{
+if(over){if(moved)history.replaceState({page},'');else history.back()}
+else if(moved)history.pushState({page},'')
+}catch{}
+}
+function show(page){if(!page)s.sample=false;s.page=page;render();window.scrollTo(0,0)}
+try{history.replaceState({page:s.page},'')}catch{}
+window.addEventListener('popstate',e=>{
+if(dialog.open){dialogEntry=false;dialog.close();return}
+let page=e.state?.page
+if(typeof page==='number'&&page!==s.page)show(page)
+})
+dialog.addEventListener('close',()=>{
+// A dialog reopened before this event arrived keeps the same entry.
+if(!dialogEntry||dialog.open)return
+dialogEntry=false
+try{history.back()}catch{}
+})
+// A tap on the dimmed backdrop closes the dialog.
+dialog.addEventListener('click',e=>{
+if(e.target!==dialog)return
+let box=dialog.getBoundingClientRect()
+if(e.clientX<box.left||e.clientX>box.right||e.clientY<box.top||e.clientY>box.bottom)dialog.close()
+})
 function popup(t,html){
 dialog.innerHTML=`<div class="stack"><div class="between"><h2>${t}</h2>${btn(icon('close'),'dialog.close()','close','aria-label="Закрыть"')}</div>${html}</div>`
-dialog.showModal();dialog.scrollTop=0
+if(!dialog.open){
+if(!dialogEntry)try{history.pushState({dialog:true,page:s.page},'');dialogEntry=true}catch{}
+dialog.showModal()
+}
+dialog.scrollTop=0
 }
 function input(k,label,ph,step=false){
 let field=`<input id="${k}" aria-label="${label}" maxlength="${['hook','yarn'].includes(k)?120:10}" value="${esc(s[k])}" placeholder="${ph}" ${['hook','yarn'].includes(k)?'':'inputmode="decimal"'} oninput="update('${k}',this.value)">`
@@ -98,6 +139,7 @@ let other=k==='w'?'h':'w';s[other]=val;$('#'+other).value=val
 save()
 if($('#results')&&['w','h','v','g'].includes(k))results()
 if($('#weight'))weight()
+if(k==='real')widthHint()
 }
 function choose(square){s.square=square;if(square){s.h=s.w;$('#h').value=s.h}shapes();results();weight();save()}
 function shapes(){

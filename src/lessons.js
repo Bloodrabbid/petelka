@@ -1,4 +1,4 @@
-const names=['Воздушная петля','Столбик с накидом','Рельефный лицевой столбик с накидом'],short=['ВП','ССН','РЛС']
+const names=['Воздушная петля','Столбик с накидом','Рельефный лицевой столбик с накидом','Поворот ряда'],short=['ВП','ССН','РЛС','Поворот']
 const frames=[
 [['Скрестите нити','Оставьте конец длиной 15 см. Сложите нить кольцом, короткий конец положите поверх длинного. Нить, которая идёт к клубку, называется рабочей.'],
 ['Вытяните петлю','Подложите рабочую нить под кольцо и вытяните её середину через кольцо пальцами. Получилась маленькая петля.'],
@@ -24,8 +24,57 @@ const frames=[
 ['Захватите нить','Подведите крючок под рабочую нить и захватите её.'],
 ['Провяжите две петли','Протяните нить через две ближайшие к кончику петли. На крючке осталось две.'],
 ['Ещё раз захватите нить','Подцепите рабочую нить, как для обычного столбика с накидом.'],
-['Провяжите две петли','Протяните нить через последние две петли. Осталась одна. Обхваченная ножка выступает к вам — это и есть рельеф.']]
+['Провяжите две петли','Протяните нить через последние две петли. Осталась одна. Обхваченная ножка выступает к вам — это и есть рельеф.']],
+[['Довяжите ряд до края','Последний столбик ряда готов. На крючке одна петля. Крючок стоит у левого края полотна.'],
+['Поверните полотно','Переверните работу, как страницу книги. Крючок остаётся в петле. Последний столбик теперь у правого края, и новый ряд снова пойдёт справа налево.'],
+['Свяжите три петли подъёма','Три воздушные петли поднимают крючок на высоту нового ряда. В счёте петель они заменяют первый столбик.'],
+['Пропустите первую петлю','Подъём растёт из первой петли ряда, поэтому она уже занята. Следующий столбик вяжите во вторую петлю. Столбик с накидом — под её дужки, рельефный — вокруг её ножки.'],
+['Закончите в верх подъёма','На левом краю вместо столбика стоит подъём прошлого ряда. Последний столбик вяжите в его верхнюю, третью петлю. Она похожа на звено цепочки, поэтому её легко пропустить.']]
 ]
+const turnLegend=['Последний столбик','Последний столбик','Подъём','Вторая петля','Верх подъёма']
+// Three chain links stacked up from a stitch top; hi marks one link.
+function liftChain(x,top,c=base,hi=-1){
+let out=''
+for(let q=0;q<3;q++)out+=yarn(`M${x} ${top+69-q*23}q-14-11 0-23 14 12 0 23`,q===hi?teal:c,10)
+return out
+}
+function hookLoop(x,y,c=coral){
+let a=x+43
+return [yarn(`M${a-8} ${y+17}Q${a-12} ${y-27} ${a+6} ${y-10}L${a+19} ${y+24}`,c),yarn(`M${a+5} ${y-10}Q${a-14} ${y-2} ${a+3} ${y+19}`,c)]
+}
+// The edges of a row: turn, turning chain, first and last stitch.
+function turnScene(f){
+let body='',left=!f||f===4
+if(left){
+// Left edge of the fabric. The row has just been worked right to left.
+body+=yarn('M118 205Q236 196 372 201',base,17)
+for(let a of [216,288,360])body+=post(a)+topLoop(a)
+if(f===4)body+=liftChain(146,127,base,2)
+else body+=post(144,teal)+topLoop(144,teal)
+}else{
+// The same edge after the turn. It is on the right now.
+body+=yarn('M-12 206Q104 195 246 204',base,17)
+for(let a of [0,72,144,216])body+=post(a,f===1&&a===216||f===3&&a===144?teal:base)+topLoop(a,f===1&&a===216||f===3&&a===144?teal:f===3&&a===216?red:base)
+}
+if(f===0){
+let [back,front]=hookLoop(96,80)
+body+=yarn('M-5 38Q46 25 139 72',coral,11)+yarn('M142 99Q150 110 146 122',coral)+back+hook(96,80,34,6)+front
+}
+if(f===1){
+let [back,front]=hookLoop(168,80)
+body+=yarn('M-5 38Q80 22 211 72',coral,11)+yarn('M214 99Q222 110 218 122',coral)+back+hook(168,80)+front+arrow('M92 62Q180 8 268 62')
+}
+if(f===2||f===3){
+let [back,front]=hookLoop(175,32),rise=f===2?48:0
+body+=yarn('M-5 60Q90 14 218 24',coral,11,f===2?'M-5 38Q80 22 211 72':'')+liftChain(218,55,f===2?teal:base)+`<g>${move(0,rise)}${back}</g>`+hook(175,32,0,rise)+`<g>${move(0,rise)}${front}</g>`
+if(f===3)body+='<path d="M236 108l22 22m0-22-22 22" stroke="#b83429" stroke-width="6" stroke-linecap="round"/>'+arrow('M168 52Q136 66 143 104')
+}
+if(f===4){
+let [back,front]=hookLoop(176,86)
+body+=yarn('M-5 38Q70 30 219 78',coral,11)+back+hook(176,86,46,-22)+front+arrow('M170 98Q150 102 148 122')
+}
+return `<svg class="draw" role="img" aria-label="${frames[3][f][0]}" viewBox="0 0 360 235">${defs}${body}</svg>`
+}
 let side=false,wrong=false
 const teal='#168370',coral='#e77841',base='#a9bbac',red='#c64c3c'
 function yarn(d,c=base,w=11,from=''){
@@ -49,6 +98,7 @@ let art=f===2?yarn('M-8 36Q100 40 178 71Q212 88 170 152',coral,14)+hook(107,86,8
 return `<svg class="draw" role="img" aria-label="${frames[0][f][0]}" viewBox="0 0 360 235">${defs}${art}</svg>`
 }
 function diagram(l,f){
+if(l===3)return turnScene(f)
 if(!l&&f<3)return startLoop(f)
 let frameNumber=f
 if(!l)f-=3
@@ -106,8 +156,8 @@ if(side&&rl&&!wrong){
 let behind=t===2||t===3||t===4
 // Oblique view. The straight shaft passes behind the raised post.
 let z=[156,150,104,65,65,97,87,116,105,134][t],a=t>=1&&t<=4?155:y
-body=`<text x="14" y="23" fill="#68665c" font-size="14">Изнанка</text><text x="281" y="23" fill="#68665c" font-size="14">К вам</text>
-<path d="M104 18H248m-10-6 10 6-10 6" stroke="#988d7c" stroke-width="1.6" fill="none"/>
+body=`<text x="14" y="23" fill="#68665c" font-size="14">Изнанка</text><text x="232" y="23" fill="#68665c" font-size="14">К вам</text>
+<path d="M88 18H220m-10-6 10 6-10 6" stroke="#988d7c" stroke-width="1.6" fill="none"/>
 <path d="M56 111L242 160 242 219 56 170Z" fill="#d1dfd3"/>
 <g transform="matrix(.76 .2 0 1 35 -31)">${post(78)}${post(220)}${topLoop(78)}${topLoop(220)}${yarn('M42 201H280',base,17)}</g>`
 let leg=yarn('M150 200Q198 170 148 126M163 198Q210 165 162 126',teal,14)+yarn('M165 150l17-8M174 169l18-10M166 190l19-11',teal,10)+topLoop(155)
@@ -145,7 +195,7 @@ ${j===0?'<path d="M53 150Q15 31 95 50m-17-15 17 15-21 8M297 72q36 127-42 105m15 
 }
 function assembly(){
 let j=s.assembly,steps=mode?knitJoin:joinSteps
-main.innerHTML=title(3,'Сборка чехла')+`<div class="cols"><div class="card">${assembleSvg(j)}</div><div class="card stack"><div class="between"><span class="pill">Шаг ${j+1} из 4</span>${btn(icon('repeat',18)+'Повторить','joinStep(0)','link')}</div><h2>${steps[j][0]}</h2><p class="steptext">${steps[j][1]}</p><div class="tool">${btn(icon('back',18)+'Назад','joinStep('+(j-1)+')','outline',j?'':'disabled')}${next(j===3?'Готово':'Дальше',j===3?'complete()':'joinStep('+(j+1)+')')}</div></div></div>`
+main.innerHTML=title(3,'Сборка чехла')+`<div class="cols"><div class="card">${assembleSvg(j)}</div><div class="stack"><div class="card stack"><div class="between"><span class="pill">Шаг ${j+1} из 4</span>${btn(icon('repeat',18)+'Повторить','joinStep(0)','link')}</div><h2>${steps[j][0]}</h2><p class="steptext">${steps[j][1]}</p><div class="tool">${btn(icon('back',18)+'Назад','joinStep('+(j-1)+')','outline',j?'':'disabled')}${next(j===3?'Готово':'Дальше',j===3?'complete()':'joinStep('+(j+1)+')')}</div></div>${j<2?tip('Петли по краям могут не совпасть, особенно если вторая сторона связана другим узором. Сколите углы и середины сторон маркерами или булавками и распределяйте стежки равномерно между ними.','Если детали разные'):''}</div></div>`
 hydrateWool(main)
 }
 function joinStep(j){s.assembly=j;save();assembly()}

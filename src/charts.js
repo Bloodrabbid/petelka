@@ -1,13 +1,9 @@
 function closeEdge(p,n,m){
-main.innerHTML=title(2,'Закрытие края')+`<div class="card stack"><h2>${icon('check')}${m} из ${m} рядов</h2><p>На спице ${n} петель. Закройте их свободно, провязывая по узору следующего ряда. ${repeatFor(m+1)}</p>${next('Урок закрытия петель','learn(3)')}${btn('Край закрыт','state().closed=true;go(2)','outline')}${btn('Вернуться к ряду','state().done=false;go(2)','link')}</div>`
-}
-function markFull(){
-let {r,max}=current()
-popup('Отметить все петли?',`<p>Счётчик покажет ${max} из ${max}. Вы сможете проверить количество перед переходом дальше.</p>${next('Отметить все','fillCurrent()')}${btn('Отмена','dialog.close()','link')}`)
+main.innerHTML=title(2,'Закрытие края')+`<div class="card stack"><h2>${icon('check')}${m} из ${m} рядов</h2><p>На спице ${loops(n)}. Закройте их свободно, провязывая по узору следующего ряда. ${repeatFor(m+1)}</p>${next('Урок закрытия петель','learn(3)')}${btn('Край закрыт','state().closed=true;go(2)','outline')}${btn('Вернуться к ряду','state().done=false;go(2)','link')}</div>`
 }
 function fillCurrent(){let {p,max}=current();p.beforeFill=[p.i,p.lift||0];p.i=max;p.lift=0;dialog.close();work()}
 function legend(){
-return '<div class="legend">'+(mode?knitShort.slice(0,3):short).map((t,j)=>btn((mode?'<b class="glyph">'+['○','│','─'][j]+'</b>':symbol(j))+t,'learn('+j+')','link','aria-label="'+(mode?knitNames:names)[j]+'"')).join('')+'</div>'
+return '<div class="legend">'+(mode?knitShort:short).slice(0,3).map((t,j)=>btn((mode?'<b class="glyph">'+['○','│','─'][j]+'</b>':symbol(j))+t,'learn('+j+')','link','aria-label="'+(mode?knitNames:names)[j]+'"')).join('')+'</div>'
 }
 function reference(){
 stopPlayer()
@@ -29,12 +25,12 @@ bigMap=!bigMap;$('#zoom').textContent=bigMap?'Мельче':'Крупнее'
 paintGrid(dialog.querySelector('.chart'),{n:mode?8:9,m:mode?4:5,r:-1,i:-1},true)
 }
 function describe(row,j,n){
-let k=mode?knitKind(row,j):stitch(row,j,n)
+let k=mode?knitKind(row,j):stitch(row,j,n),target=[k,0]
 let label=(mode?knitNames:names)[k]
-if(!mode&&j===0&&row){label=row===1?'Три пропущенные петли вместо первого столбика':'Три воздушные петли подъёма';k=0}
-if(!mode&&row>1&&j===n-1)label+=' в верх подъёма'
+if(!mode&&j===0&&row){label=row===1?'Три пропущенные петли вместо первого столбика':'Три воздушные петли подъёма';target=row===1?[0,0]:[3,2]}
+if(!mode&&row>1&&j===n-1){label+=' в верх подъёма';target=[3,4]}
 let title=(row?'Ряд '+row:mode?'Набор':'Цепочка')+' · петля '+(j+1)
-let content=`<div class="stack"><b>${label}</b>${btn(icon('play',18)+'Показать приём','learn('+k+')','outline')}</div>`
+let content=`<div class="stack"><b>${label}</b>${btn(icon('play',18)+'Показать приём','learn('+target+')','outline')}</div>`
 if(dialog.open&&$('#cellHint'))$('#cellHint').innerHTML='<div class="small">'+title+'</div>'+content
 else popup(title,content)
 }
@@ -51,12 +47,10 @@ box.style.width=W+'px';box.style.height=H+'px'
 let w=Math.min(W,el.clientWidth),h=Math.min(H,el.clientHeight)
 can.width=w*px;can.height=h*px;can.style.width=w+'px';can.style.height=h+'px'
 let ctx=can.getContext('2d'),selected=null
-function col(row,j){
-if(mode)return !row||row%2?n-1-j:j
-// Center the first three skipped chain links under the turning edge.
-if(row===0)return n+1-j
-return row%2?n-1-j:j
-}
+// The chain and the cast-on grow from left to right, so their last loops
+// end up under the right edge, where row 1 starts. The two extra chain
+// links stick out to the right of the turning edge.
+function col(row,j){return row%2?n-1-j:j}
 el.scrollLeft=preview?W-w:col(r,i-Number(end))*cw-w/2+bar+cw/2
 el.scrollTop=preview?H-h:(m-r)*ch-Math.floor((h/ch-1)/2)*ch
 function paint(){
@@ -83,7 +77,7 @@ ctx.restore()
 }
 ctx.fillStyle=row===r?'#255f53':'#f6f2e9';ctx.fillRect(left,b*ch,bar,ch)
 ctx.fillStyle=row===r?'white':'#423e33';ctx.font='bold 13px Arial';ctx.textBaseline='middle';ctx.textAlign='center'
-ctx.fillText((row||'•')+(row&&!(row%2)?' →':' ←'),left+bar/2,b*ch+ch/2,34)
+ctx.fillText((row||'•')+(row%2?' ←':' →'),left+bar/2,b*ch+ch/2,34)
 }
 }
 can.onclick=e=>{

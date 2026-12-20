@@ -1,4 +1,15 @@
-<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#faf7f0"><title>Петелька · Вязание крючком и спицами</title><style>:root{--bg:#faf7f0;--ink:#312f29;--muted:#726e65;--green:#246757;--mint:#e9f3ec;--line:#e6e0d5;--peach:#fbecde;--orange:#a25830;--shadow:0 3px 10px #553a1910}
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#faf7f0"><title>Петелька · Вязание крючком и спицами</title>
+<meta name="description" content="Интерактивный тренажёр по вязанию крючком и спицами. Анимированные уроки, расчёт петель по плотности, схема узора и счётчик рядов.">
+<link rel="canonical" href="https://bloodrabbid.github.io/petelka/">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cmVjdCByeD0iMTEyIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgZmlsbD0iIzIwNTk0YSIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEwMCAxMTIpIHNjYWxlKDEyLjUpIiBmaWxsPSJub25lIiBzdHJva2U9IiNmYWY3ZjAiIHN0cm9rZS13aWR0aD0iMS43NSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTkgMTJhOC41IDguNSAwIDEgMS0xNyAwIDguNSA4LjUgMCAxIDEgMTcgME0zIDE2UTggNyAxNyA3TTYgMTlRMTAgMTAgMTggMTBNMTAgMjBxMi02IDktN001IDZxMyAwIDYgM00zIDlsNSAyTTE2IDE5cTMtMiA0IDB0My0xTTE0IDVsNC00bTAgNiA0LTMiLz48L2c+PC9zdmc+Cg==">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Петелька">
+<meta property="og:type" content="website"><meta property="og:locale" content="ru_RU"><meta property="og:site_name" content="Петелька">
+<meta property="og:title" content="Петелька · Вязание крючком и спицами"><meta property="og:description" content="Интерактивный тренажёр по вязанию крючком и спицами. Анимированные уроки, расчёт петель по плотности, схема узора и счётчик рядов.">
+<meta property="og:url" content="https://bloodrabbid.github.io/petelka/"><meta property="og:image" content="https://bloodrabbid.github.io/petelka/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>:root{--bg:#faf7f0;--ink:#312f29;--muted:#726e65;--green:#246757;--mint:#e9f3ec;--line:#e6e0d5;--peach:#fbecde;--orange:#a25830;--shadow:0 3px 10px #553a1910}
 *{box-sizing:border-box}
 body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.45 "Helvetica Neue",Arial,sans-serif}
 button,input,summary{font:inherit;color:inherit;touch-action:manipulation}
@@ -366,6 +377,45 @@ body[data-mode="2"] .intro h1{max-width:65%;font-size:clamp(27px,7.9vw,34px)}
 .texture{width:100%;height:100%;border-radius:14px;box-shadow:inset 0 0 12px #23170782,inset 0 0 0 2px #47301f3b;border:1px solid #49362682}
 .texture.photo0,.texture.photo1{background-position:100% 100%;background-size:285% auto}
 .texture.photo2,.texture.photo3{background-size:240% auto}
+.focus{display:flex;align-items:center;gap:12px}
+.mark{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:13px;background:#fffefa;border:1px solid #cfe0d3;color:var(--green)}
+.mark.relief{background:#f6e6d5;border-color:#ecd3ba;color:#984320}
+.mark.done{background:var(--green);border-color:var(--green);color:#fff}
+.mark .glyph{font-size:27px;line-height:1}
+.then{font-size:14px;color:#52665b;font-weight:500}
+.now{min-height:112px}
+.aux{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:-10px;flex-wrap:wrap}
+.aux button{font-size:14px;min-height:40px}
+.wake{color:#5d665f}
+.switch{position:relative;flex:none;width:32px;height:19px;border-radius:12px;background:#cfcabd;transition:background .18s}
+.switch:after{content:"";position:absolute;top:2px;left:2px;width:15px;height:15px;border-radius:50%;background:#fff;box-shadow:0 1px 2px #0003;transition:transform .18s}
+.wake.on{color:var(--green)}
+.wake.on .switch{background:var(--green)}
+.wake.on .switch:after{transform:translateX(13px)}
+.check{background:#e8f0e6;color:#2c4a3f}
+.check svg{color:var(--green)}
+.check .row{margin-top:10px;gap:14px;flex-wrap:wrap}
+.check .outline{min-height:40px;font-size:15px;gap:6px;background:#fffefa}
+#widthHint:empty{display:none}
+#widthHint{gap:12px}
+body[data-mode="0"] .lesson .lessonsList button{padding:0 6px}
+/* On a phone the counter comes first, so the main button never hides
+   behind the bottom bar. The chart follows as context. */
+@media(max-width:780px){
+.work .control{order:-2}
+.work .aux,.work .check{order:-1}
+.work .aux{margin-top:-6px}
+.now{min-height:100px;gap:4px}
+.mark{width:44px;height:44px}
+.work .control .explain{min-height:44px}
+}
+@media(max-width:380px),(max-height:720px) and (max-width:780px){
+.mark{width:40px;height:40px}
+.then{font-size:13px}
+.chart{max-height:128px}
+}
+@media(max-width:780px){nav button{padding:0 2px;white-space:nowrap}}
+@media(max-width:380px){.aux{gap:4px}.aux button{font-size:13px;gap:5px}}
 </style><body><header><div class="wrap"></div></header><main class="wrap"></main><dialog></dialog><script>const $=s=>document.querySelector(s), main=$('main'), dialog=$('dialog')
 const paths={
 needles:'M4 4l16 17M20 4L4 21M5 2a2 2 0 1 1-3 3 2 2 0 1 1 3-3ZM22 4a2 2 0 1 1-4 0 2 2 0 1 1 4 0Z',
@@ -390,6 +440,7 @@ repeat:'M4 5v6h6M4 11a8 8 0 1 1 1 6',
 bulb:'M9 18q0-2-2-4a7 7 0 1 1 10 0q-2 2-2 4zM10 21h4M12 18v-6m-2-2 2 2 2-2',
 pen:'M4 15L16 3q2-2 5 2v2L9 19l-6 2zM14 5l5 5M4 15l5 4',
 close:'M5 5l14 14M19 5L5 19',undo:'M4 10l6-6M4 10l6 6M5 10h10q8 0 5 7-1 3-6 3',
+sun:'M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.5 1.5m11.2 11.2 1.5 1.5M19.1 4.9l-1.5 1.5M6.4 17.6l-1.5 1.5',
 ball:'M19 12a8.5 8.5 0 1 1-17 0 8.5 8.5 0 1 1 17 0M3 16Q8 7 17 7M6 19Q10 10 18 10M10 20q2-6 9-7M5 6q3 0 6 3M3 9l5 2M16 19q3-2 4 0t3-1M14 5l4-4m0 6 4-3'
 }
 function icon(k,n=22){
@@ -397,7 +448,7 @@ const shape=k==='sq'||k==='rect'
 return `<svg width="${n}" height="${n}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${shape?`<rect x="${k==='sq'?4:1}" y="4" width="${k==='sq'?16:22}" height="16" rx="2" stroke-dasharray="2.2 2.7"/>`:`<path d="${paths[k]}"/>`}</svg>`
 }
 const blank=()=>({r:0,i:0,done:false})
-const fresh=()=>({page:0,square:true,w:'38',h:'38',g:'',v:'',hook:'',yarn:'',sw:'',sh:'',grams:'',mw:'',mh:'',sample:false,test:blank(),piece:blank(),lesson:0,frame:0,assembly:0})
+const fresh=()=>({page:0,square:true,w:'38',h:'38',g:'',v:'',hook:'',yarn:'',sw:'',sh:'',grams:'',mw:'',mh:'',real:'',sample:false,test:blank(),piece:blank(),lesson:0,frame:0,assembly:0})
 const patterns=['Вафельный узор','Шахматка','Платочная вязка','Резинка 1 × 1']
 const projects=patterns.map(()=>fresh())
 let mode=0,previousKnit=1
@@ -409,6 +460,7 @@ if(!projects[mode])mode=0
 previousKnit=mode||Number(localStorage.getItem('petelka.last'))||1
 }catch{}
 let s=projects[mode]
+if(!(s.page>=0&&s.page<4))s.page=0
 function changeMode(id,pattern=false){
 if(id===mode)return
 let page=pattern?0:s.page
@@ -435,6 +487,10 @@ if($('.saved'))$('.saved').innerHTML=saved?icon('cloud',18)+'Сохранено'
 const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;')
 const num=k=>/^\d+([.,]\d+)?$/.test(s[k])?Number(String(s[k]).replace(',','.')):0
 const fmt=n=>Number(n.toFixed(3)).toLocaleString('ru-RU')
+// Russian plural: forms for 1, 2-4 and 5+.
+const plural=(n,forms)=>forms[n%10===1&&n%100!==11?0:n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?1:2]
+const loops=n=>n+' '+plural(n,['петля','петли','петель'])
+const rowsWord=n=>n+' '+plural(n,['ряд','ряда','рядов'])
 const btn=(name,action,cls='',extra='')=>`<button class="${cls}" onclick="${action}" ${extra}>${name}</button>`
 const next=(name,action)=>btn(name+icon('go'),action,'primary')
 const tip=(text,title='Совет для плюшевой пряжи')=>`<div class="tip">${icon('bulb',25)}<div><b>${title}</b>${text}</div></div>`
@@ -446,11 +502,46 @@ stopPlayer();document.body.dataset.mode=mode
 $('header .wrap').innerHTML=`<div class="brand">${icon('ball',43)}Петелька</div><nav aria-label="Этапы">${['Форма','Как вязать','Вяжу','Сборка'].map((t,i)=>btn(icon(['form','book','ball','join'][i])+t,'go('+i+')',s.page===i?'on':'',s.page===i?'aria-current="step"':'')).join('')}</nav>${switcher()}`
 save()
 ;[form,()=>lesson(),()=>work(),()=>assembly()][s.page]()
+keepAwake()
 }
-function go(page){dialog.close();if(!page)s.sample=false;s.page=page;render();window.scrollTo(0,0)}
+// The browser's back button walks through the screens and closes an open
+// dialog. dialogEntry is true while the open dialog owns a history entry.
+let dialogEntry=false
+function go(page){
+let moved=page!==s.page,over=dialog.open&&dialogEntry
+dialogEntry=false
+dialog.close();show(page)
+try{
+if(over){if(moved)history.replaceState({page},'');else history.back()}
+else if(moved)history.pushState({page},'')
+}catch{}
+}
+function show(page){if(!page)s.sample=false;s.page=page;render();window.scrollTo(0,0)}
+try{history.replaceState({page:s.page},'')}catch{}
+window.addEventListener('popstate',e=>{
+if(dialog.open){dialogEntry=false;dialog.close();return}
+let page=e.state?.page
+if(typeof page==='number'&&page!==s.page)show(page)
+})
+dialog.addEventListener('close',()=>{
+// A dialog reopened before this event arrived keeps the same entry.
+if(!dialogEntry||dialog.open)return
+dialogEntry=false
+try{history.back()}catch{}
+})
+// A tap on the dimmed backdrop closes the dialog.
+dialog.addEventListener('click',e=>{
+if(e.target!==dialog)return
+let box=dialog.getBoundingClientRect()
+if(e.clientX<box.left||e.clientX>box.right||e.clientY<box.top||e.clientY>box.bottom)dialog.close()
+})
 function popup(t,html){
 dialog.innerHTML=`<div class="stack"><div class="between"><h2>${t}</h2>${btn(icon('close'),'dialog.close()','close','aria-label="Закрыть"')}</div>${html}</div>`
-dialog.showModal();dialog.scrollTop=0
+if(!dialog.open){
+if(!dialogEntry)try{history.pushState({dialog:true,page:s.page},'');dialogEntry=true}catch{}
+dialog.showModal()
+}
+dialog.scrollTop=0
 }
 function input(k,label,ph,step=false){
 let field=`<input id="${k}" aria-label="${label}" maxlength="${['hook','yarn'].includes(k)?120:10}" value="${esc(s[k])}" placeholder="${ph}" ${['hook','yarn'].includes(k)?'':'inputmode="decimal"'} oninput="update('${k}',this.value)">`
@@ -466,6 +557,7 @@ let other=k==='w'?'h':'w';s[other]=val;$('#'+other).value=val
 save()
 if($('#results')&&['w','h','v','g'].includes(k))results()
 if($('#weight'))weight()
+if(k==='real')widthHint()
 }
 function choose(square){s.square=square;if(square){s.h=s.w;$('#h').value=s.h}shapes();results();weight();save()}
 function shapes(){
@@ -644,7 +736,7 @@ g.replaceWith(group)
 }
 }
 
-const names=['Воздушная петля','Столбик с накидом','Рельефный лицевой столбик с накидом'],short=['ВП','ССН','РЛС']
+const names=['Воздушная петля','Столбик с накидом','Рельефный лицевой столбик с накидом','Поворот ряда'],short=['ВП','ССН','РЛС','Поворот']
 const frames=[
 [['Скрестите нити','Оставьте конец длиной 15 см. Сложите нить кольцом, короткий конец положите поверх длинного. Нить, которая идёт к клубку, называется рабочей.'],
 ['Вытяните петлю','Подложите рабочую нить под кольцо и вытяните её середину через кольцо пальцами. Получилась маленькая петля.'],
@@ -670,8 +762,57 @@ const frames=[
 ['Захватите нить','Подведите крючок под рабочую нить и захватите её.'],
 ['Провяжите две петли','Протяните нить через две ближайшие к кончику петли. На крючке осталось две.'],
 ['Ещё раз захватите нить','Подцепите рабочую нить, как для обычного столбика с накидом.'],
-['Провяжите две петли','Протяните нить через последние две петли. Осталась одна. Обхваченная ножка выступает к вам — это и есть рельеф.']]
+['Провяжите две петли','Протяните нить через последние две петли. Осталась одна. Обхваченная ножка выступает к вам — это и есть рельеф.']],
+[['Довяжите ряд до края','Последний столбик ряда готов. На крючке одна петля. Крючок стоит у левого края полотна.'],
+['Поверните полотно','Переверните работу, как страницу книги. Крючок остаётся в петле. Последний столбик теперь у правого края, и новый ряд снова пойдёт справа налево.'],
+['Свяжите три петли подъёма','Три воздушные петли поднимают крючок на высоту нового ряда. В счёте петель они заменяют первый столбик.'],
+['Пропустите первую петлю','Подъём растёт из первой петли ряда, поэтому она уже занята. Следующий столбик вяжите во вторую петлю. Столбик с накидом — под её дужки, рельефный — вокруг её ножки.'],
+['Закончите в верх подъёма','На левом краю вместо столбика стоит подъём прошлого ряда. Последний столбик вяжите в его верхнюю, третью петлю. Она похожа на звено цепочки, поэтому её легко пропустить.']]
 ]
+const turnLegend=['Последний столбик','Последний столбик','Подъём','Вторая петля','Верх подъёма']
+// Three chain links stacked up from a stitch top; hi marks one link.
+function liftChain(x,top,c=base,hi=-1){
+let out=''
+for(let q=0;q<3;q++)out+=yarn(`M${x} ${top+69-q*23}q-14-11 0-23 14 12 0 23`,q===hi?teal:c,10)
+return out
+}
+function hookLoop(x,y,c=coral){
+let a=x+43
+return [yarn(`M${a-8} ${y+17}Q${a-12} ${y-27} ${a+6} ${y-10}L${a+19} ${y+24}`,c),yarn(`M${a+5} ${y-10}Q${a-14} ${y-2} ${a+3} ${y+19}`,c)]
+}
+// The edges of a row: turn, turning chain, first and last stitch.
+function turnScene(f){
+let body='',left=!f||f===4
+if(left){
+// Left edge of the fabric. The row has just been worked right to left.
+body+=yarn('M118 205Q236 196 372 201',base,17)
+for(let a of [216,288,360])body+=post(a)+topLoop(a)
+if(f===4)body+=liftChain(146,127,base,2)
+else body+=post(144,teal)+topLoop(144,teal)
+}else{
+// The same edge after the turn. It is on the right now.
+body+=yarn('M-12 206Q104 195 246 204',base,17)
+for(let a of [0,72,144,216])body+=post(a,f===1&&a===216||f===3&&a===144?teal:base)+topLoop(a,f===1&&a===216||f===3&&a===144?teal:f===3&&a===216?red:base)
+}
+if(f===0){
+let [back,front]=hookLoop(96,80)
+body+=yarn('M-5 38Q46 25 139 72',coral,11)+yarn('M142 99Q150 110 146 122',coral)+back+hook(96,80,34,6)+front
+}
+if(f===1){
+let [back,front]=hookLoop(168,80)
+body+=yarn('M-5 38Q80 22 211 72',coral,11)+yarn('M214 99Q222 110 218 122',coral)+back+hook(168,80)+front+arrow('M92 62Q180 8 268 62')
+}
+if(f===2||f===3){
+let [back,front]=hookLoop(175,32),rise=f===2?48:0
+body+=yarn('M-5 60Q90 14 218 24',coral,11,f===2?'M-5 38Q80 22 211 72':'')+liftChain(218,55,f===2?teal:base)+`<g>${move(0,rise)}${back}</g>`+hook(175,32,0,rise)+`<g>${move(0,rise)}${front}</g>`
+if(f===3)body+='<path d="M236 108l22 22m0-22-22 22" stroke="#b83429" stroke-width="6" stroke-linecap="round"/>'+arrow('M168 52Q136 66 143 104')
+}
+if(f===4){
+let [back,front]=hookLoop(176,86)
+body+=yarn('M-5 38Q70 30 219 78',coral,11)+back+hook(176,86,46,-22)+front+arrow('M170 98Q150 102 148 122')
+}
+return `<svg class="draw" role="img" aria-label="${frames[3][f][0]}" viewBox="0 0 360 235">${defs}${body}</svg>`
+}
 let side=false,wrong=false
 const teal='#168370',coral='#e77841',base='#a9bbac',red='#c64c3c'
 function yarn(d,c=base,w=11,from=''){
@@ -695,6 +836,7 @@ let art=f===2?yarn('M-8 36Q100 40 178 71Q212 88 170 152',coral,14)+hook(107,86,8
 return `<svg class="draw" role="img" aria-label="${frames[0][f][0]}" viewBox="0 0 360 235">${defs}${art}</svg>`
 }
 function diagram(l,f){
+if(l===3)return turnScene(f)
 if(!l&&f<3)return startLoop(f)
 let frameNumber=f
 if(!l)f-=3
@@ -752,8 +894,8 @@ if(side&&rl&&!wrong){
 let behind=t===2||t===3||t===4
 // Oblique view. The straight shaft passes behind the raised post.
 let z=[156,150,104,65,65,97,87,116,105,134][t],a=t>=1&&t<=4?155:y
-body=`<text x="14" y="23" fill="#68665c" font-size="14">Изнанка</text><text x="281" y="23" fill="#68665c" font-size="14">К вам</text>
-<path d="M104 18H248m-10-6 10 6-10 6" stroke="#988d7c" stroke-width="1.6" fill="none"/>
+body=`<text x="14" y="23" fill="#68665c" font-size="14">Изнанка</text><text x="232" y="23" fill="#68665c" font-size="14">К вам</text>
+<path d="M88 18H220m-10-6 10 6-10 6" stroke="#988d7c" stroke-width="1.6" fill="none"/>
 <path d="M56 111L242 160 242 219 56 170Z" fill="#d1dfd3"/>
 <g transform="matrix(.76 .2 0 1 35 -31)">${post(78)}${post(220)}${topLoop(78)}${topLoop(220)}${yarn('M42 201H280',base,17)}</g>`
 let leg=yarn('M150 200Q198 170 148 126M163 198Q210 165 162 126',teal,14)+yarn('M165 150l17-8M174 169l18-10M166 190l19-11',teal,10)+topLoop(155)
@@ -791,7 +933,7 @@ ${j===0?'<path d="M53 150Q15 31 95 50m-17-15 17 15-21 8M297 72q36 127-42 105m15 
 }
 function assembly(){
 let j=s.assembly,steps=mode?knitJoin:joinSteps
-main.innerHTML=title(3,'Сборка чехла')+`<div class="cols"><div class="card">${assembleSvg(j)}</div><div class="card stack"><div class="between"><span class="pill">Шаг ${j+1} из 4</span>${btn(icon('repeat',18)+'Повторить','joinStep(0)','link')}</div><h2>${steps[j][0]}</h2><p class="steptext">${steps[j][1]}</p><div class="tool">${btn(icon('back',18)+'Назад','joinStep('+(j-1)+')','outline',j?'':'disabled')}${next(j===3?'Готово':'Дальше',j===3?'complete()':'joinStep('+(j+1)+')')}</div></div></div>`
+main.innerHTML=title(3,'Сборка чехла')+`<div class="cols"><div class="card">${assembleSvg(j)}</div><div class="stack"><div class="card stack"><div class="between"><span class="pill">Шаг ${j+1} из 4</span>${btn(icon('repeat',18)+'Повторить','joinStep(0)','link')}</div><h2>${steps[j][0]}</h2><p class="steptext">${steps[j][1]}</p><div class="tool">${btn(icon('back',18)+'Назад','joinStep('+(j-1)+')','outline',j?'':'disabled')}${next(j===3?'Готово':'Дальше',j===3?'complete()':'joinStep('+(j+1)+')')}</div></div>${j<2?tip('Петли по краям могут не совпасть, особенно если вторая сторона связана другим узором. Сколите углы и середины сторон маркерами или булавками и распределяйте стежки равномерно между ними.','Если детали разные'):''}</div></div>`
 hydrateWool(main)
 }
 function joinStep(j){s.assembly=j;save();assembly()}
@@ -856,8 +998,8 @@ if(mode===3)return '1 лицевая, 1 изнаночная.'
 return knitKind(row,0)===1?'2 лицевые, 2 изнаночные.':'2 изнаночные, 2 лицевые.'
 }
 function knitInstructions(r,n){
-if(!r)return `<p>Наберите ${n} петель, считая первую скользящую петлю. Все петли остаются на левой спице. Дополнительные петли по краям не нужны.</p>`
-return `<p><b>${patterns[mode]} · ряд ${r}.</b> ${repeatFor(r)} ${mode===2?'':'Повторите эту группу '+n/multiple()+' раз.'}</p><p>Вяжите все петли по схеме, включая первую и последнюю. Переносите нить между кончиками спиц. В конце поверните полотно и возьмите полную спицу в левую руку.</p>`
+if(!r)return `<p>Наберите ${n} ${plural(n,['петлю','петли','петель'])}, считая первую скользящую петлю. Все петли остаются на левой спице. Дополнительные петли по краям не нужны.</p>`
+return `<p><b>${patterns[mode]} · ряд ${r}.</b> ${repeatFor(r)} ${mode===2?'':'Повторите эту группу '+n/multiple()+' '+plural(n/multiple(),['раз','раза','раз'])+'.'}</p><p>Вяжите все петли по схеме, включая первую и последнюю. Переносите нить между кончиками спиц. В конце поверните полотно и возьмите полную спицу в левую руку.</p>`
 }
 function needle(x,y,angle=0,dx=0,dy=0){
 return `<g>${move(dx,dy)}<g transform="translate(${x} ${y}) rotate(${angle})"><path d="M0 0Q0-3 55-10H370V10H55Q0 3 0 0" fill="url(#wood)" stroke="#88491c" stroke-width=".7"/><path d="M25 -2L60 -4H365" fill="none" stroke="#fff2c6" opacity=".69" stroke-width="1.2"/><path d="M51 5Q131 7 227 4T360 6M85-7Q111-4 198-6" fill="none" stroke="#793609" opacity=".35" stroke-width=".8"/></g></g>`
@@ -958,11 +1100,11 @@ lesson()
 }
 function viewAngle(i){stopPlayer();side=i===1;wrong=i===2;lesson();showFrame()}
 function lesson(){
-let l=s.lesson,f=s.frame,steps=stepsNow(),rl=!mode&&l===2,last=f===steps.length-1,final=mode?l===3:rl
+let l=s.lesson,f=s.frame,steps=stepsNow(),rl=!mode&&l===2,turn=!mode&&l===3,last=f===steps.length-1,final=l===3
 if(!rl)side=wrong=false
-let labels=mode?knitShort:short,caption=mode?knitNames[l]:names[l]+' ('+short[l]+')'
+let labels=mode?knitShort:short,caption=mode?knitNames[l]:turn?names[l]:names[l]+' ('+short[l]+')'
 let stage=mode?knitScene(l,f):diagram(l,f)
-let label=wrong?'Ошибка':rl?'Ножка':mode&&l===3?'Дальняя петля':'Петля'
+let label=wrong?'Ошибка':rl?'Ножка':turn?turnLegend[f]:mode&&l===3?'Дальняя петля':'Петля'
 let view=`<div class="stage">${stage}${btn(icon('expand',20),'openZoom()','magnify','aria-label="Увеличить движение"')}</div>`
 main.innerHTML=title(1,'Как вязать')+`<div class="cols lesson"><div class="card stack">
 <div class="tabs lessonsList">${labels.map((t,i)=>btn(t,'selectLesson('+i+')',i===l?'on':'','aria-pressed="'+(i===l)+'"')).join('')}</div>
@@ -976,7 +1118,7 @@ ${wrong?'':`<div class="player">${btn('','togglePlay()','play','id="play"')}<inp
 <h3>${wrong?'Крючок вошёл в верх петли':steps[f][0]}</h3><p class="steptext">${wrong?'Так получится обычный столбик. Выньте крючок и обведите им ножку справа налево. Обе дужки наверху остаются свободными.':steps[f][1]}</p>
 ${wrong?next('Посмотреть обхват','selectLesson(2,3)'):`<div class="tool">${btn(icon('back',18)+'Назад','stepLesson(-1)','outline',!f?'disabled':'')}${next(last?(final?'К вязанию':'Следующий урок'):'Дальше',last?(final?'go(2)':'selectLesson('+(l+1)+')'):'stepLesson(1)')}</div>`}
 </div>${btn(s.sample?'Вернуться к образцу':calc().ok?'К вязанию по рядам':'Связать образец',s.sample||calc().ok?'go(2)':'sampleInfo()','link')}
-${rl?tip('В пушистой пряже ножку трудно увидеть. Нащупайте её пальцами и слегка раздвиньте соседние столбики.'):mode?tip('Смотрите на место скрещивания кончиков. Если спица попала между волокнами, выньте её и подхватите петлю целиком.','Не расщепляйте нить'):''}
+${rl?tip('В пушистой пряже ножку трудно увидеть. Нащупайте её пальцами и слегка раздвиньте соседние столбики.'):turn?tip('Пересчитывайте петли в конце каждого ряда. Стало меньше — пропущен верх подъёма. Стало больше — лишний столбик попал в первую петлю под подъёмом.','Если счёт не сходится'):mode?tip('Смотрите на место скрещивания кончиков. Если спица попала между волокнами, выньте её и подхватите петлю целиком.','Не расщепляйте нить'):''}
 </div></div>`
 hydrateWool(main);setPlayback()
 }
@@ -984,7 +1126,7 @@ hydrateWool(main);setPlayback()
 function openZoom(){
 stopPlayer();setPlayback()
 dialog.classList.add('zoom')
-dialog.onclose=()=>{dialog.classList.remove('zoom');dialog.onclose=null;lesson()}
+dialog.onclose=()=>{dialog.classList.remove('zoom');dialog.onclose=null;if(s.page===1)lesson()}
 zoomStep(0)
 }
 function zoomStep(delta){
@@ -993,7 +1135,7 @@ let l=s.lesson,f=s.frame,total=stepsNow().length
 popup(wrong?'Ошибка':stepsNow()[f][0],`<div class="stage enlarged">${mode?knitScene(l,f):diagram(l,f)}</div>
 <p>${wrong?'Крючок вошёл в верхние дужки. Нужно провести его за ножкой.':stepsNow()[f][1]}</p>
 ${wrong?'':`<div class="between">${btn('Назад','zoomStep(-1)','outline',f?'':'disabled')}${btn(icon('repeat',17)+(f+1)+' / '+total,'zoomStep(0)','link','aria-label="Повторить движение"')}${btn(f===total-1?'Готово':'Дальше',f===total-1?'dialog.close()':'zoomStep(1)','watch')}</div>`}`)
-if(!wrong)dialog.querySelector(".draw").setAttribute("viewBox",mode?"78 18 218 208":l===0?"45 22 218 208":"58 19 218 208")
+if(!wrong&&!side&&!(l===3&&!mode))dialog.querySelector(".draw").setAttribute("viewBox",mode?"78 18 218 208":l===0?"45 22 218 208":"58 19 218 208")
 hydrateWool(dialog)
 }
 
@@ -1009,6 +1151,39 @@ function current(){
 let {n,m}=dims(),p=state(),{r,i,lift=0}=p,max=r||mode?n:n+2,end=i===max
 return {p,n,m,r,i,lift,max,end,kind:mode?knitKind(r,i):stitch(r,i,n)}
 }
+// Which lesson and frame explains the stitch at the current position.
+function lessonFor(r,i,n){
+if(mode)return [knitKind(r,i),0]
+if(r>1&&!i)return [3,2]
+if(r>1&&i===n-1)return [3,4]
+return [stitch(r,i,n),0]
+}
+function shortAt(r,i,n){
+if(mode)return ['набор','лицевая','изнаночная'][knitKind(r,i)]
+let k=stitch(r,i,n)
+return k?short[k]:'ВП'
+}
+// The next two stitches of the row, shown where the pattern alternates.
+function upcoming(){
+let {r,i,max,n}=current()
+if(mode?!r||mode===2:r<2)return ''
+let list=[]
+for(let j=i+1;j<max&&list.length<2;j++)list.push(shortAt(r,j,n))
+return 'Затем: '+(list.join(' · ')||'конец ряда')
+}
+// Position inside the repeated group of the pattern, as [current, total].
+function repeatNow(){
+let {r,i,n}=current(),mult=multiple()
+if(mode)return r&&mult>1?[Math.floor(i/mult)+1,n/mult]:null
+let total=n/3-1
+if(r<2||!total||i<1||i>n-3)return null
+return [Math.floor((i-1)/3)+1,total]
+}
+function mark(kind){
+if(kind<0)return `<span class="mark done">${icon('check',24)}</span>`
+if(mode)return `<span class="mark"><b class="glyph">${['○','│','─'][kind]}</b></span>`
+return `<span class="mark${kind===2?' relief':''}">${symbol(kind,30)}</span>`
+}
 function work(){
 let {p,n,m,r,i,lift,max,end,kind}=current()
 if(!s.sample&&!calc().ok){
@@ -1017,14 +1192,15 @@ return
 }
 const key=[n,m].join('-')
 if(!s.sample&&p.key&&p.key!==key&&(r||i||p.done)){
-main.innerHTML=title(2,'Новый расчёт')+`<div class="card stack"><p>Раньше было ${p.key.replace('-',' × ')}. Теперь ${n} петель × ${m} рядов. Начать заново? Счётчик прежнего полотна обнулится.</p>${next('Начать новое полотно','s.piece=blank();go(2)')}${btn('Вернуться к настройкам','go(0)','link')}</div>`
+let [oldN,oldM]=p.key.split('-').map(Number)
+main.innerHTML=title(2,'Новый расчёт')+`<div class="card stack"><p>Раньше было ${loops(oldN)} × ${rowsWord(oldM)}. Теперь ${loops(n)} × ${rowsWord(m)}. Начать заново? Счётчик прежнего полотна обнулится.</p>${next('Начать новое полотно','s.piece=blank();go(2)')}${btn('Вернуться к настройкам','go(0)','link')}</div>`
 return
 }
 p.key=key;save()
-let finished=p.done?m:Math.max(0,r-1),height=s.sample?'':fmt(finished*10/num('v'))+' см',dir=r%2===0&&r?'→':'←'
+let finished=p.done?m:Math.max(0,r-1),height=s.sample?'':fmt(finished*10/num('v'))+' см',dir=r%2?'←':'→'
 if(mode&&p.done&&!p.closed)return closeEdge(p,n,m)
 if(p.done){
-main.innerHTML=title(2,s.sample?'Образец готов':'Полотно готово')+`<div class="card stack"><h2>${icon('check')}${m} из ${m} рядов · ${n} петель в ряду</h2><p>${s.sample?'Разложите образец без натяжения. Посчитайте петли и ряды на 10 см или измерьте весь образец.':'Высота по плотности ≈ '+height+'. Для чехла нужна ещё одна такая же деталь.'}</p>${next(s.sample?'Измерить образец':'К сборке',s.sample?'measure()':'go(3)')}${btn('Вернуться к последнему ряду','state().done=false;go(2)','link')}${btn(s.sample?'Связать образец заново':'Начать вторую деталь','resetAsk()','outline')}</div>`;return
+main.innerHTML=title(2,s.sample?'Образец готов':'Полотно готово')+`<div class="card stack"><h2>${icon('check')}${m} из ${m} рядов · ${loops(n)} в ряду</h2><p>${s.sample?'Разложите образец без натяжения. Посчитайте петли и ряды на 10 см или измерьте весь образец.':'Высота по плотности ≈ '+height+'. Для чехла нужна вторая деталь такого же размера. Если она уже связана, переходите к сборке.'}</p>${next(s.sample?'Измерить образец':'К сборке',s.sample?'measure()':'go(3)')}${btn('Вернуться к последнему ряду','state().done=false;go(2)','link')}${btn(s.sample?'Связать образец заново':'Начать вторую деталь','resetAsk()','outline')}</div>`;return
 }
 let now=!r?'Воздушная петля':!kind?`Петля подъёма ${lift+1} из 3`:kind===2?'РЛС вокруг ножки':r===1&&i===1?'ССН в 4-ю петлю от крючка':i===n-1&&r>1?'ССН в верх подъёма':'ССН в следующую петлю'
 let explain=!r?'Каждая петля образует звено цепочки. Петлю на крючке не считаем.':!kind?'Три воздушные петли поднимут крючок до высоты нового ряда и заменят первый столбик.':kind===2?'Рельефный лицевой столбик с накидом. Обведите крючком ножку — вертикальную часть столбика прошлого ряда.':r===1?'Столбик с накидом. Три пропущенные петли уже учтены как первый столбик.':i===n-1?'Свяжите столбик с накидом в третью воздушную петлю подъёма прошлого ряда.':'Столбик с накидом под обе верхние нити следующей петли.'
@@ -1033,6 +1209,8 @@ now=['Наберите петлю','Лицевая петля','Изнаночн
 explain=['Наденьте петлю на левую спицу. Первую петлю из скользящего узла тоже считаем.','Нить за полотном. Введите спицу слева направо и вытяните новую петлю к себе.','Нить перед полотном. Введите спицу справа налево и вытяните петлю от себя.'][kind]
 }
 let help=s.sample&&s.test.r===0?btn('К форме','s.sample=false;go(0)','link'):btn(icon('repeat',17)+'Сначала','resetAsk()','link')
+let rep=end?null:repeatNow(),then=end?'':upcoming(),[lessonId,lessonFrame]=lessonFor(r,i,n)
+let check=widthCheck()
 main.innerHTML=`<div class="between"><div class="title">${kick(2)}<h1>${s.sample?'Образец':patterns[mode]}</h1></div>${help}</div>
 <div class="cols work"><div class="stack"><div class="card stack">
 <div class="between"><h2>${!r?(mode?'Набор':'Цепочка'):`Ряд ${r} из ${m}`}</h2><span class="pill">${dir==='←'?'← Справа налево':'Слева направо →'}</span></div>
@@ -1041,23 +1219,47 @@ main.innerHTML=`<div class="between"><div class="title">${kick(2)}<h1>${s.sample
 <div class="between small"><b>Готово рядов · ${finished} из ${m}</b><span>${height}</span></div><progress value="${finished}" max="${m}"></progress>
 </div>
 <div class="card stack extra"><h3>${r?'Как вязать этот ряд':mode?'Набор петель':'Начальная цепочка'}</h3>${mode?knitInstructions(r,n):instructions(r,n)}
-<details><summary>Проверка узора${icon('down',18)}</summary><p>${mode?'На спице должно остаться '+n+' петель. Вяжите по стрелкам снизу вверх. В чётных рядах показаны действия с изнанки.':'Пересчитайте верхушки столбиков вместе с подъёмом. В каждом ряду их '+n+', число кратно трём. Рельефные столбики ложатся над рельефными, обычные — над обычными. Через пару рядов появятся ячейки.'}</p></details></div></div>
+<details><summary>Проверка узора${icon('down',18)}</summary><p>${mode?'После каждого ряда на спице '+loops(n)+'. Вяжите по стрелкам снизу вверх. В чётных рядах показаны действия с изнанки.':'Пересчитайте верхушки столбиков вместе с подъёмом. В каждом ряду их '+n+', число кратно трём. Рельефные столбики ложатся над рельефными, обычные — над обычными. Через пару рядов появятся ячейки.'}</p>${mode?'':btn(icon('play',17)+'Урок «Поворот ряда»','learn(3)','link')}</details></div></div>
 <div class="stack"><section class="card mint stack control"><div class="between"><b>${r?'Петель в ряду':mode?'Петель на спице':'Воздушных петель'}</b><strong class="big">${i} / ${max}</strong></div>
 <progress value="${i}" max="${max}"></progress>
-<div class="now" aria-live="polite"><span class="pill">${end?'Проверка':'Сейчас'}</span><div class="focus">${end?(r?(r===m?'Проверьте последний ряд':'Пересчитайте петли и поверните'):mode?'Проверьте набор':'Пересчитайте цепочку'):now}</div></div>
+<div class="now" aria-live="polite"><span class="pill">${end?'Проверка':'Сейчас'}${rep?' · повтор '+rep[0]+' из '+rep[1]:''}</span><div class="focus">${mark(end?-1:kind)}<span>${end?(r?(r===m?'Проверьте последний ряд':'Пересчитайте петли и поверните'):mode?'Проверьте набор':'Пересчитайте цепочку'):now}</span></div>${then?`<div class="then">${then}</div>`:''}</div>
 ${next(end?r?'Ряд готов':mode?'Набор готов':'Цепочка готова':mode&&!r?'Петля набрана':'Петля связана',end?'finishRow()':'tick()')}
-<p class="explain">${mode&&end?'Нужно '+n+' петель на спице. '+(r===m?'Осталось закрыть край.':!r?'Возьмите спицу с набором в левую руку.':'Поверните полотно и поменяйте спицы местами.'):end?(r?'Вместе с первым столбиком должно быть '+n+'. '+(r<m?'Поверните полотно другой стороной к себе.':'Это последний ряд.'):'В цепочке должно быть '+max+' петель без петли на крючке.'):explain}</p>
-<div class="between">${btn(icon('undo',18)+'Отменить','undo()','link',!r&&!i?'disabled':'')}${end?'':btn(icon('book',19)+'Как вязать','learn('+kind+')','link')}</div></section>
-${!end?btn('Отметить весь ряд','markFull()','link quick'):''}
-${mode?tip('Повернув работу, читайте следующую строку схемы по стрелке. Каждый знак уже показывает, как вязать на этой стороне.','Как читать схему'):tip(kind===2?'Нащупайте ножку пальцем. Введите крючок справа от неё и выведите слева.':'Если полотно стягивается, вытягивайте петли выше или возьмите крючок на размер больше.')}
+<p class="explain">${mode&&end?'На спице — '+loops(n)+'. '+(r===m?'Осталось закрыть край.':!r?'Возьмите спицу с набором в левую руку.':'Поверните полотно и поменяйте спицы местами.'):end?(r?'Вместе с первым столбиком должно быть '+n+'. '+(r<m?'Поверните полотно другой стороной к себе.':'Это последний ряд.'):'В цепочке — '+loops(max)+', не считая петли на крючке.'):explain}</p>
+<div class="between">${btn(icon('undo',18)+'Отменить','undo()','link',!r&&!i?'disabled':'')}${end?'':btn(icon('book',19)+'Как вязать','learn('+lessonId+','+lessonFrame+')','link')}</div></section>
+<div class="aux">${end?'<span></span>':btn(icon('check',17)+'Отметить весь ряд','fillCurrent()','link')}${wakeToggle()}</div>
+${check||(mode?tip('Повернув работу, читайте следующую строку схемы по стрелке. Каждый знак уже показывает, как вязать на этой стороне.','Как читать схему'):tip(kind===2?'Нащупайте ножку пальцем. Введите крючок справа от неё и выведите слева.':'Если полотно стягивается, вытягивайте петли выше или возьмите крючок на размер больше.'))}
 </div></div>`
 drawChart()
 }
-function learn(l){s.lesson=l;s.frame=0;side=wrong=false;go(1);showFrame()}
+// After the first rows the real width shows whether the gauge was right.
+function widthCheck(){
+let {p,r}=current()
+if(s.sample||p.widthOk||r<3||r>6)return ''
+return `<div class="tip check">${icon('ruler',25)}<div><b>Проверьте ширину</b>Разложите полотно, не растягивая, и приложите линейку. Должно быть около ${fmt(num('w'))} см.<div class="row">${btn(icon('check',17)+'Совпадает','widthOk()','outline')}${btn('Другая ширина','widthAsk()','link')}</div></div></div>`
+}
+function widthOk(){state().widthOk=true;s.real='';dialog.close();work()}
+function widthAsk(){
+popup('Ширина полотна',`<p>Измерьте ширину связанного полотна в сантиметрах. Не растягивайте его.</p>${input('real','Ширина сейчас, см',fmt(num('w')))}<div id="widthHint" class="stack" aria-live="polite"></div>`)
+widthHint()
+}
+function widthHint(){
+let el=$('#widthHint')
+if(!el)return
+let {n}=dims(),w=num('w'),real=num('real'),mult=multiple()
+if(!real){el.innerHTML=s.real?'<p class="warn">Введите ширину числом больше нуля.</p>':'';return}
+let need=Math.max(mult,mult*Math.round(w*n/real/mult)),diff=Math.abs(real-w)
+el.innerHTML=need===n?`<p><b>Всё в порядке.</b> ${diff?'Расхождение '+fmt(diff)+' см меньше одного повтора узора.':'Ширина совпала с расчётом.'} Продолжайте вязать.</p>${next('Продолжить','widthOk()')}`
+:`<p>Полотно ${real>w?'шире':'уже'} расчётного на ${fmt(diff)} см. Настоящая плотность — ${fmt(+(n*10/real).toFixed(1))} п. в 10 см.</p><p>Для ширины ${fmt(w)} см нужно <b>${loops(need)}</b> в ряду${mode?'':' и цепочка из '+(need+2)}. Сейчас в ряду ${n}.</p>${next('Пересчитать и начать заново','regauge()')}${btn('Оставить как есть','widthOk()','link')}`
+}
+function regauge(){
+s.g=String(+(dims().n*10/num('real')).toFixed(3));s.real='';s.piece=blank();go(2)
+}
+function learn(l,f=0){s.lesson=l;s.frame=f;side=wrong=false;go(1);showFrame()}
 function resetAsk(){popup('Начать заново?',`<p>Счётчик ${s.sample?'образца':'полотна'} обнулится. Настройки сохранятся.</p>${next('Обнулить счётчик',`s.${s.sample?'test':'piece'}=blank();go(2)`)}${btn('Отмена','dialog.close()','link')}`)}
 function tick(){
 let {p,r,i,lift,end}=current()
 if(end)return
+buzz(8);keepAwake()
 if(!mode&&r>1&&!i&&lift<2)p.lift=lift+1
 else{p.i++;p.lift=0}
 work()
@@ -1073,6 +1275,7 @@ work()
 function finishRow(){
 let {r,m,p,end}=current()
 if(!end)return
+buzz([14,50,14])
 delete p.beforeFill
 if(r===m)p.done=true
 else{p.r++;p.i=!mode&&p.r===1?1:0;p.lift=0}
@@ -1080,22 +1283,18 @@ go(2)
 }
 function instructions(r,n){
 let rep=n/3-1
-if(!r)return `<p>Наберите ${n+2} воздушных петель (ВП). Это ${n} петель узора и ещё 2. Отмечайте каждую петлю кнопкой.</p>`
+if(!r)return `<p>Наберите ${n+2} ${plural(n+2,['воздушную петлю','воздушные петли','воздушных петель'])} (ВП). Это ${loops(n)} узора и ещё 2. Отмечайте каждую петлю кнопкой.</p>`
 if(r===1)return `<ol><li>Свяжите столбик с накидом (ССН) в четвёртую воздушную петлю от крючка. Три пропущенные петли считаются первым столбиком.</li><li>Далее по одному ССН в каждую петлю цепочки до конца. Поверните полотно.</li></ol>`
 return `<p>Воздушная петля — ВП. Столбик с накидом — ССН. Рельефный лицевой столбик с накидом — РЛС.</p><ol><li>3 ВП подъёма заменяют первый столбик.</li>${rep?`<li><b>Повторите ${rep} ×</b><br>${r%2?'1 ССН в следующую петлю, затем по 1 РЛС вокруг каждой из двух следующих ножек.':'1 РЛС вокруг следующей ножки, затем по 1 ССН в две следующие петли.'} Останется две петли.</li>`:''}<li>${r%2?'По 1 ССН в предпоследнюю и последнюю петли.':'1 РЛС вокруг предпоследней ножки и 1 ССН в последнюю петлю (в верх подъёма).'} Поверните полотно.</li></ol><p class="small">Дальше чередуйте ряды 2 и 3 до нужной высоты.</p>`
 }
-function symbol(k){return `<svg width="19" height="24" viewBox="-10 -12 20 24" stroke="currentColor" stroke-width="1.7" fill="none">${k?'<path d="M-6-9H6M0-9V6M-4 0L4-5'+(k===2?'M0 6q-6 6-6-1t6 1':'V-5M0 6v4')+'"/>':'<ellipse rx="8" ry="4"/>'}</svg>`}
+function symbol(k,size=24){return `<svg width="${size*19/24}" height="${size}" viewBox="-10 -12 20 24" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" fill="none" aria-hidden="true">${k?'<path d="M-6-9H6M0-9V6M-4 0L4-5'+(k===2?'M0 6q-6 6-6-1t6 1':'V-5M0 6v4')+'"/>':'<ellipse rx="8" ry="4"/>'}</svg>`}
 
 function closeEdge(p,n,m){
-main.innerHTML=title(2,'Закрытие края')+`<div class="card stack"><h2>${icon('check')}${m} из ${m} рядов</h2><p>На спице ${n} петель. Закройте их свободно, провязывая по узору следующего ряда. ${repeatFor(m+1)}</p>${next('Урок закрытия петель','learn(3)')}${btn('Край закрыт','state().closed=true;go(2)','outline')}${btn('Вернуться к ряду','state().done=false;go(2)','link')}</div>`
-}
-function markFull(){
-let {r,max}=current()
-popup('Отметить все петли?',`<p>Счётчик покажет ${max} из ${max}. Вы сможете проверить количество перед переходом дальше.</p>${next('Отметить все','fillCurrent()')}${btn('Отмена','dialog.close()','link')}`)
+main.innerHTML=title(2,'Закрытие края')+`<div class="card stack"><h2>${icon('check')}${m} из ${m} рядов</h2><p>На спице ${loops(n)}. Закройте их свободно, провязывая по узору следующего ряда. ${repeatFor(m+1)}</p>${next('Урок закрытия петель','learn(3)')}${btn('Край закрыт','state().closed=true;go(2)','outline')}${btn('Вернуться к ряду','state().done=false;go(2)','link')}</div>`
 }
 function fillCurrent(){let {p,max}=current();p.beforeFill=[p.i,p.lift||0];p.i=max;p.lift=0;dialog.close();work()}
 function legend(){
-return '<div class="legend">'+(mode?knitShort.slice(0,3):short).map((t,j)=>btn((mode?'<b class="glyph">'+['○','│','─'][j]+'</b>':symbol(j))+t,'learn('+j+')','link','aria-label="'+(mode?knitNames:names)[j]+'"')).join('')+'</div>'
+return '<div class="legend">'+(mode?knitShort:short).slice(0,3).map((t,j)=>btn((mode?'<b class="glyph">'+['○','│','─'][j]+'</b>':symbol(j))+t,'learn('+j+')','link','aria-label="'+(mode?knitNames:names)[j]+'"')).join('')+'</div>'
 }
 function reference(){
 stopPlayer()
@@ -1117,12 +1316,12 @@ bigMap=!bigMap;$('#zoom').textContent=bigMap?'Мельче':'Крупнее'
 paintGrid(dialog.querySelector('.chart'),{n:mode?8:9,m:mode?4:5,r:-1,i:-1},true)
 }
 function describe(row,j,n){
-let k=mode?knitKind(row,j):stitch(row,j,n)
+let k=mode?knitKind(row,j):stitch(row,j,n),target=[k,0]
 let label=(mode?knitNames:names)[k]
-if(!mode&&j===0&&row){label=row===1?'Три пропущенные петли вместо первого столбика':'Три воздушные петли подъёма';k=0}
-if(!mode&&row>1&&j===n-1)label+=' в верх подъёма'
+if(!mode&&j===0&&row){label=row===1?'Три пропущенные петли вместо первого столбика':'Три воздушные петли подъёма';target=row===1?[0,0]:[3,2]}
+if(!mode&&row>1&&j===n-1){label+=' в верх подъёма';target=[3,4]}
 let title=(row?'Ряд '+row:mode?'Набор':'Цепочка')+' · петля '+(j+1)
-let content=`<div class="stack"><b>${label}</b>${btn(icon('play',18)+'Показать приём','learn('+k+')','outline')}</div>`
+let content=`<div class="stack"><b>${label}</b>${btn(icon('play',18)+'Показать приём','learn('+target+')','outline')}</div>`
 if(dialog.open&&$('#cellHint'))$('#cellHint').innerHTML='<div class="small">'+title+'</div>'+content
 else popup(title,content)
 }
@@ -1139,12 +1338,10 @@ box.style.width=W+'px';box.style.height=H+'px'
 let w=Math.min(W,el.clientWidth),h=Math.min(H,el.clientHeight)
 can.width=w*px;can.height=h*px;can.style.width=w+'px';can.style.height=h+'px'
 let ctx=can.getContext('2d'),selected=null
-function col(row,j){
-if(mode)return !row||row%2?n-1-j:j
-// Center the first three skipped chain links under the turning edge.
-if(row===0)return n+1-j
-return row%2?n-1-j:j
-}
+// The chain and the cast-on grow from left to right, so their last loops
+// end up under the right edge, where row 1 starts. The two extra chain
+// links stick out to the right of the turning edge.
+function col(row,j){return row%2?n-1-j:j}
 el.scrollLeft=preview?W-w:col(r,i-Number(end))*cw-w/2+bar+cw/2
 el.scrollTop=preview?H-h:(m-r)*ch-Math.floor((h/ch-1)/2)*ch
 function paint(){
@@ -1171,7 +1368,7 @@ ctx.restore()
 }
 ctx.fillStyle=row===r?'#255f53':'#f6f2e9';ctx.fillRect(left,b*ch,bar,ch)
 ctx.fillStyle=row===r?'white':'#423e33';ctx.font='bold 13px Arial';ctx.textBaseline='middle';ctx.textAlign='center'
-ctx.fillText((row||'•')+(row&&!(row%2)?' →':' ←'),left+bar/2,b*ch+ch/2,34)
+ctx.fillText((row||'•')+(row%2?' ←':' →'),left+bar/2,b*ch+ch/2,34)
 }
 }
 can.onclick=e=>{
@@ -1185,5 +1382,51 @@ describe(row,j,n)
 el.onscroll=paint;paint()
 }
 window.addEventListener('resize',drawChart)
+
+// Small comforts: the screen stays on while knitting, a short buzz confirms
+// each stitch on phones that support it, and the keyboard works on a computer.
+let awake=true,lock=null,wakeBusy=false
+try{awake=localStorage.getItem('petelka.awake')!=='0'}catch{}
+const canWake='wakeLock' in navigator
+async function keepAwake(){
+if(!canWake||wakeBusy)return
+let want=awake&&(s.page===1||s.page===2)&&document.visibilityState==='visible'
+if(want===!!lock)return
+wakeBusy=true
+try{
+if(want){
+lock=await navigator.wakeLock.request('screen')
+lock.addEventListener('release',()=>{lock=null})
+}else{let held=lock;lock=null;await held.release()}
+}catch{lock=null}
+wakeBusy=false
+}
+document.addEventListener('visibilitychange',keepAwake)
+function wakeToggle(){
+return canWake?btn(icon('sun',18)+'Экран не гаснет<i class="switch"></i>','toggleAwake()','link wake'+(awake?' on':''),'role="switch" aria-checked="'+awake+'"'):''
+}
+function toggleAwake(){
+awake=!awake
+try{localStorage.setItem('petelka.awake',awake?'1':'0')}catch{}
+keepAwake()
+if(s.page===2)work()
+}
+function buzz(pattern){try{if(navigator.userActivation?.hasBeenActive!==false)navigator.vibrate?.(pattern)}catch{}}
+window.addEventListener('keydown',e=>{
+if(e.metaKey||e.ctrlKey||e.altKey||dialog.open||e.target.closest('input,textarea,select,[contenteditable]'))return
+let onButton=e.target.closest('button,summary,a'),space=e.key===' '||e.key==='Enter'
+if(s.page===2&&$('.control')){
+if(space&&!onButton){e.preventDefault();current().end?finishRow():tick()}
+if(e.key==='Backspace'){e.preventDefault();undo()}
+}
+if(s.page===1&&!wrong){
+let f=s.frame,last=stepsNow().length-1
+if(e.key==='ArrowRight'&&f<last)stepLesson(1)
+if(e.key==='ArrowLeft'&&f)stepLesson(-1)
+if(space&&!onButton){e.preventDefault();togglePlay()}
+}
+})
+// Keeps a copy for knitting without a connection. Works on the published site only.
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})
 
 render()</script></body></html>

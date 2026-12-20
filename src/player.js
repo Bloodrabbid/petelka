@@ -38,11 +38,11 @@ lesson()
 }
 function viewAngle(i){stopPlayer();side=i===1;wrong=i===2;lesson();showFrame()}
 function lesson(){
-let l=s.lesson,f=s.frame,steps=stepsNow(),rl=!mode&&l===2,last=f===steps.length-1,final=mode?l===3:rl
+let l=s.lesson,f=s.frame,steps=stepsNow(),rl=!mode&&l===2,turn=!mode&&l===3,last=f===steps.length-1,final=l===3
 if(!rl)side=wrong=false
-let labels=mode?knitShort:short,caption=mode?knitNames[l]:names[l]+' ('+short[l]+')'
+let labels=mode?knitShort:short,caption=mode?knitNames[l]:turn?names[l]:names[l]+' ('+short[l]+')'
 let stage=mode?knitScene(l,f):diagram(l,f)
-let label=wrong?'Ошибка':rl?'Ножка':mode&&l===3?'Дальняя петля':'Петля'
+let label=wrong?'Ошибка':rl?'Ножка':turn?turnLegend[f]:mode&&l===3?'Дальняя петля':'Петля'
 let view=`<div class="stage">${stage}${btn(icon('expand',20),'openZoom()','magnify','aria-label="Увеличить движение"')}</div>`
 main.innerHTML=title(1,'Как вязать')+`<div class="cols lesson"><div class="card stack">
 <div class="tabs lessonsList">${labels.map((t,i)=>btn(t,'selectLesson('+i+')',i===l?'on':'','aria-pressed="'+(i===l)+'"')).join('')}</div>
@@ -56,7 +56,7 @@ ${wrong?'':`<div class="player">${btn('','togglePlay()','play','id="play"')}<inp
 <h3>${wrong?'Крючок вошёл в верх петли':steps[f][0]}</h3><p class="steptext">${wrong?'Так получится обычный столбик. Выньте крючок и обведите им ножку справа налево. Обе дужки наверху остаются свободными.':steps[f][1]}</p>
 ${wrong?next('Посмотреть обхват','selectLesson(2,3)'):`<div class="tool">${btn(icon('back',18)+'Назад','stepLesson(-1)','outline',!f?'disabled':'')}${next(last?(final?'К вязанию':'Следующий урок'):'Дальше',last?(final?'go(2)':'selectLesson('+(l+1)+')'):'stepLesson(1)')}</div>`}
 </div>${btn(s.sample?'Вернуться к образцу':calc().ok?'К вязанию по рядам':'Связать образец',s.sample||calc().ok?'go(2)':'sampleInfo()','link')}
-${rl?tip('В пушистой пряже ножку трудно увидеть. Нащупайте её пальцами и слегка раздвиньте соседние столбики.'):mode?tip('Смотрите на место скрещивания кончиков. Если спица попала между волокнами, выньте её и подхватите петлю целиком.','Не расщепляйте нить'):''}
+${rl?tip('В пушистой пряже ножку трудно увидеть. Нащупайте её пальцами и слегка раздвиньте соседние столбики.'):turn?tip('Пересчитывайте петли в конце каждого ряда. Стало меньше — пропущен верх подъёма. Стало больше — лишний столбик попал в первую петлю под подъёмом.','Если счёт не сходится'):mode?tip('Смотрите на место скрещивания кончиков. Если спица попала между волокнами, выньте её и подхватите петлю целиком.','Не расщепляйте нить'):''}
 </div></div>`
 hydrateWool(main);setPlayback()
 }
@@ -64,7 +64,7 @@ hydrateWool(main);setPlayback()
 function openZoom(){
 stopPlayer();setPlayback()
 dialog.classList.add('zoom')
-dialog.onclose=()=>{dialog.classList.remove('zoom');dialog.onclose=null;lesson()}
+dialog.onclose=()=>{dialog.classList.remove('zoom');dialog.onclose=null;if(s.page===1)lesson()}
 zoomStep(0)
 }
 function zoomStep(delta){
@@ -73,6 +73,6 @@ let l=s.lesson,f=s.frame,total=stepsNow().length
 popup(wrong?'Ошибка':stepsNow()[f][0],`<div class="stage enlarged">${mode?knitScene(l,f):diagram(l,f)}</div>
 <p>${wrong?'Крючок вошёл в верхние дужки. Нужно провести его за ножкой.':stepsNow()[f][1]}</p>
 ${wrong?'':`<div class="between">${btn('Назад','zoomStep(-1)','outline',f?'':'disabled')}${btn(icon('repeat',17)+(f+1)+' / '+total,'zoomStep(0)','link','aria-label="Повторить движение"')}${btn(f===total-1?'Готово':'Дальше',f===total-1?'dialog.close()':'zoomStep(1)','watch')}</div>`}`)
-if(!wrong)dialog.querySelector(".draw").setAttribute("viewBox",mode?"78 18 218 208":l===0?"45 22 218 208":"58 19 218 208")
+if(!wrong&&!side&&!(l===3&&!mode))dialog.querySelector(".draw").setAttribute("viewBox",mode?"78 18 218 208":l===0?"45 22 218 208":"58 19 218 208")
 hydrateWool(dialog)
 }
