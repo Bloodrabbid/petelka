@@ -1,5 +1,9 @@
 const $=s=>document.querySelector(s), main=$('main'), dialog=$('dialog')
 const paths={
+needles:'M4 4l16 17M20 4L4 21M5 2a2 2 0 1 1-3 3 2 2 0 1 1 3-3ZM22 4a2 2 0 1 1-4 0 2 2 0 1 1 4 0Z',
+hook:'M4 20L18 6c4-4-1-6-2-3M4 18l2 2M12 10l2 2M10 17l-3 4q-2 2-4 0t0-4l7-7',
+play:'M6 4v16l14-8z',pause:'M8 5v14M16 5v14', expand:'M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5',
+
 form:'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',
 book:'M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5Q16 3 12 6v14',
 join:'M4 8l8-4 9 4-9 4zM3 12l9 4 9-4M3 16l9 4 9-4',
@@ -25,12 +29,40 @@ const shape=k==='sq'||k==='rect'
 return `<svg width="${n}" height="${n}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${shape?`<rect x="${k==='sq'?4:1}" y="4" width="${k==='sq'?16:22}" height="16" rx="2" stroke-dasharray="2.2 2.7"/>`:`<path d="${paths[k]}"/>`}</svg>`
 }
 const blank=()=>({r:0,i:0,done:false})
-let s={page:0,square:true,w:'38',h:'38',g:'',v:'',hook:'',yarn:'',sw:'',sh:'',grams:'',mw:'',mh:'',sample:false,test:blank(),piece:blank(),lesson:0,frame:0,assembly:0}
-try{Object.assign(s,JSON.parse(localStorage.getItem('petelka1'))||{})}catch{}
+const fresh=()=>({page:0,square:true,w:'38',h:'38',g:'',v:'',hook:'',yarn:'',sw:'',sh:'',grams:'',mw:'',mh:'',sample:false,test:blank(),piece:blank(),lesson:0,frame:0,assembly:0})
+const patterns=['Вафельный узор','Шахматка','Платочная вязка','Резинка 1 × 1']
+const projects=patterns.map(()=>fresh())
+let mode=0,previousKnit=1
+const storageKey=i=>i?'petelka.knit.'+i:'petelka1'
+try{
+projects.forEach((o,i)=>Object.assign(o,JSON.parse(localStorage.getItem(storageKey(i)))||{}))
+mode=Number(localStorage.getItem('petelka.mode'))||0
+if(!projects[mode])mode=0
+previousKnit=mode||Number(localStorage.getItem('petelka.last'))||1
+}catch{}
+let s=projects[mode]
+function changeMode(id,pattern=false){
+if(id===mode)return
+let page=pattern?0:s.page
+stopPlayer();save()
+mode=id;if(id)previousKnit=id
+s=projects[id];wrong=side=false
+s.page=page
+render()
+if(!pattern)window.scrollTo(0,0)
+}
+const multiple=()=>[3,4,1,2][mode]
+const sampleSize=()=>mode?[16,16]:[12,7]
+function switcher(){
+return '<div class="switcher">'+['Крючок','Спицы'].map((t,i)=>btn(icon(i?'needles':'hook',20)+t,'changeMode('+(i?previousKnit:0)+')',!!i===!!mode?'picked':'','aria-pressed="'+(!!i===!!mode)+'"')).join('')+'</div>'
+}
+function swatches(){
+return '<div class="swatches">'+[2,3,1].map(id=>btn('<span class="sampleArt photo'+id+'"></span>'+patterns[id],'changeMode('+id+',true)',id===mode?'chosen':'','aria-pressed="'+(id===mode)+'"')).join('')+'</div>'
+}
 function save(){
 let saved=true
-try{localStorage.setItem('petelka1',JSON.stringify(s))}catch{saved=false}
-$('.saved').innerHTML=saved?icon('cloud',20)+'Сохранено':'Без сохранения'
+try{localStorage.setItem(storageKey(mode),JSON.stringify(s));localStorage.setItem('petelka.mode',mode);localStorage.setItem('petelka.last',previousKnit)}catch{saved=false}
+if($('.saved'))$('.saved').innerHTML=saved?icon('cloud',18)+'Сохранено':'Без сохранения'
 }
 const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;')
 const num=k=>/^\d+([.,]\d+)?$/.test(s[k])?Number(String(s[k]).replace(',','.')):0
@@ -42,14 +74,15 @@ const heading=(k,t)=>`<h2>${icon(k,25)}${t}</h2>`
 const kick=i=>`<div class="kicker"><span>Шаг ${i+1} из 4</span>${[0,1,2,3].map(j=>`<i class="${j<=i?'on':''}"></i>`).join('')}</div>`
 const title=(i,t)=>`<div class="title">${kick(i)}<h1>${t}</h1></div>`
 function render(){
-$('header .wrap').innerHTML=`<div class="brand">${icon('ball',43)}Петелька</div><nav aria-label="Этапы">${['Форма','Как вязать','Вяжу','Сборка'].map((t,i)=>btn(icon(['form','book','ball','join'][i])+t,'go('+i+')',s.page===i?'on':'',s.page===i?'aria-current="step"':'')).join('')}</nav><div class="saved"></div>`
+stopPlayer();document.body.dataset.mode=mode
+$('header .wrap').innerHTML=`<div class="brand">${icon('ball',43)}Петелька</div><nav aria-label="Этапы">${['Форма','Как вязать','Вяжу','Сборка'].map((t,i)=>btn(icon(['form','book','ball','join'][i])+t,'go('+i+')',s.page===i?'on':'',s.page===i?'aria-current="step"':'')).join('')}</nav>${switcher()}`
 save()
 ;[form,()=>lesson(),()=>work(),()=>assembly()][s.page]()
 }
 function go(page){dialog.close();if(!page)s.sample=false;s.page=page;render();window.scrollTo(0,0)}
 function popup(t,html){
 dialog.innerHTML=`<div class="stack"><div class="between"><h2>${t}</h2>${btn(icon('close'),'dialog.close()','close','aria-label="Закрыть"')}</div>${html}</div>`
-dialog.showModal()
+dialog.showModal();dialog.scrollTop=0
 }
 function input(k,label,ph,step=false){
 let field=`<input id="${k}" aria-label="${label}" maxlength="${['hook','yarn'].includes(k)?120:10}" value="${esc(s[k])}" placeholder="${ph}" ${['hook','yarn'].includes(k)?'':'inputmode="decimal"'} oninput="update('${k}',this.value)">`
@@ -74,7 +107,11 @@ return btn(icon(i?'rect':'sq',30)+t+(on?'<b>'+icon('check',15)+'</b>':''),'choos
 }).join('')
 }
 function form(){
-main.innerHTML=`<section class="hero"><div>${kick(0)}<h1>Вафельный узор</h1><p>Настройте размер полотна и плотность вязания</p></div></section>
+main.innerHTML=`<section class="cover"><div class="macro photo${mode}"></div><div class="intro">
+${kick(0)}<h1>${mode===0?'Вафельный <em>узор</em>':patterns[mode]}</h1>
+<p>${['Рельефные ячейки крючком','Квадраты из лицевых и изнаночных петель','Только лицевые петли в каждом ряду','Чередуйте лицевые и изнаночные петли'][mode]}</p>
+<div class="row">${btn(icon('play',19)+'Смотреть урок','watchIntro()','watch')}${btn(icon('density',18)+'Схема узора','reference()','openMap')}</div></div></section>
+${mode?swatches():''}
 <div class="cols"><section class="card form">
 ${heading('ruler','Форма и размер')}
 <div class="grid shapes"></div>
@@ -82,12 +119,12 @@ ${heading('ruler','Форма и размер')}
 <div class="row note">${icon('info',17)}38 × 38 см — передняя часть чехла для подушки 40 × 40 см</div>
 <hr><div class="between density">${heading('density','Плотность вязания')}${btn(icon('help',17)+'Как измерить?','sampleInfo()','link')}</div>
 <div class="grid">${input('g','Петель в 10 см','Например, 12')}${input('v','Рядов в 10 см','Например, 8')}</div>
-<hr><details><summary>${icon('pen')}Крючок и пряжа${icon('down',19)}</summary><div class="grid">${input('hook','Номер крючка','6 мм')}${input('yarn','Пряжа','Плюш, мята')}</div></details>
+<hr><details><summary>${icon('pen')}&#8203;${mode?'Спицы':'Крючок'} и пряжа${icon('down',19)}</summary><div class="grid">${input('hook',mode?'Номер спиц':'Номер крючка','6 мм')}${input('yarn','Пряжа','Плюш, мята')}</div></details>
 </section>
-<aside class="stack"><section class="card mint calc">${heading('calc','Ваш расчёт')}<div id="results" aria-live="polite"></div></section>
-<details class="card compact"><summary>${icon('ball',25)}Расход пряжи${icon('down',19)}</summary><div class="stack"><p>На рельефный узор уходит примерно в полтора раза больше пряжи. Взвесьте весь вафельный образец и измерьте его.</p><div class="grid">${input('sw','Ширина, см','10')}${input('sh','Высота, см','10')}</div>${input('grams','Вес образца, г','15')}<p id="weight" aria-live="polite"></p></div></details>
-${tip('Плюш сглаживает рельеф. Ячейки получатся мягкими «подушечками» — это нормально.')}</aside></div>`
-$('.hero').append($('#art').content.cloneNode(true))
+<aside class="stack"><section class="card mint calc"><div class="between">${heading('calc','Ваш расчёт')}<div class="saved"></div></div><div id="results" aria-live="polite"></div></section>
+<details class="card compact"><summary>${icon('ball',25)}Расход пряжи${icon('down',19)}</summary><div class="stack"><p>${mode?'Взвесьте и измерьте образец выбранного узора.':'На рельефный узор уходит примерно в полтора раза больше пряжи. Взвесьте весь вафельный образец и измерьте его.'}</p><div class="grid">${input('sw','Ширина, см','10')}${input('sh','Высота, см','10')}</div>${input('grams','Вес образца, г','15')}<p id="weight" aria-live="polite"></p></div></details>
+${mode?tip('Замеряйте каждый узор отдельно. Снимите образец со спиц, постирайте и высушите на ровной поверхности. Резинку измеряйте без растяжения.','Точный размер'):tip('Плюш сглаживает рельеф. Ячейки получатся мягкими «подушечками» — это нормально.')}</aside></div>`
+save()
 shapes();results();weight()
 }
 function weight(){
@@ -95,26 +132,28 @@ let area=num('sw')*num('sh'),g=num('grams'),a=num('w')*num('h')
 $('#weight').innerHTML=area*g*a?`<b>На одну сторону ≈ ${fmt(Math.ceil(g*a/area))} г</b><br>${fmt(g)} г × ${fmt(a)} см² ÷ ${fmt(area)} см²<br>Вес образца × площадь полотна ÷ площадь образца. Расход на рельеф уже учтён.`:'Введите вес и оба размера образца. Значения должны быть больше нуля.'
 }
 function calc(){
-let w=num('w'),h=num('h'),g=num('g'),v=num('v'),x=+(w*g/10).toFixed(10),y=+(h*v/10).toFixed(10),n=3*Math.round(x/3),m=Math.round(y)
-let error=!w||!h?'Укажите ширину и высоту больше нуля.':['g','v'].some(k=>s[k]&&!num(k))?'Введите плотность числом больше нуля.':!g||!v?'':!n||!m?'Для узора нужны хотя бы 3 петли и 1 ряд. Увеличьте размер.':n>500000||m>500000?'Слишком большое полотно. Проверьте размеры и плотность.':''
+let w=num('w'),h=num('h'),g=num('g'),v=num('v'),x=+(w*g/10).toFixed(10),y=+(h*v/10).toFixed(10),n=multiple()*Math.round(x/multiple()),m=Math.round(y)
+let error=!w||!h?'Укажите ширину и высоту больше нуля.':['g','v'].some(k=>s[k]&&!num(k))?'Введите плотность числом больше нуля.':!g||!v?'':n<2||!m?'Для этого узора полотно слишком мало. Увеличьте размер.':n>500000||m>500000?'Слишком большое полотно. Проверьте размеры и плотность.':''
 return {w,h,g,v,x,y,n,m,error,ok:!!(g&&v&&!error)}
 }
 function results(){
+if(mode)return knitResults()
 let {w,h,g,v,x,y,n,m,error,ok}=calc()
 $('#results').innerHTML=`<div class="metrics">${['Петель в ряду','Воздушных петель в цепочке','Рядов в высоту'].map((t,i)=>`<div class="metric">${icon(['stitches','chain','rows'][i])}${t}<strong>${ok?fmt([n,n+2,m][i]):'—'}</strong></div>`).join('')}</div>`+
 (ok?`<details open><summary>Как получились числа${icon('down',18)}</summary><p>Петли · ${fmt(w)} × ${fmt(g)} ÷ 10 = ${fmt(x)} → <b>${n}</b> (ближайшее кратное 3)</p><p>Цепочка · ${n} + 2 = <b>${n+2}</b></p><p>Ряды · ${fmt(h)} × ${fmt(v)} ÷ 10 = ${fmt(y)} → <b>${m}</b> (до целого)</p></details>`+next('Перейти к урокам','s.sample=false;go(1)'):error?`<p class="warn">${error}</p>`:`<p class="small">Введите плотность вязания для расчёта. Если ещё не знаете её, свяжите образец.</p>`+next(s.test.done?'Измерить образец':s.test.r||s.test.i?'Продолжить образец':'Связать образец',s.test.done?'measure()':'sampleInfo()'))
 }
 function sampleInfo(){
+if(mode)return knitSample()
 popup('Образец и плотность',`<p>Плотность — сколько петель по ширине и рядов по высоте помещается в 10 см. Возьмите ту же пряжу и крючок, что и для изделия.</p>
 <ol><li>Наберите 14 воздушных петель. В ряду получится 12 столбиков.</li><li>Свяжите ряды 1–3. Повторите ряды 2 и 3 ещё два раза. Всего 7 рядов.</li><li>Разложите образец, не растягивая. Приложите линейку и посчитайте петли и ряды на 10 см. Впишите оба числа на экране «Форма».</li></ol>
 ${btn('Образец меньше 10 см','measure()','link')}
 ${next(s.test.done?'К замерам':'Вязать по шагам',s.test.done?'measure()':'s.sample=true;go(2)')}`)
 }
 function measure(){
-popup('Размер всего образца',`<p>Измерьте ширину 12 столбиков и высоту 7 рядов в сантиметрах. Для каждой стороны разделим количество на длину и умножим на 10.</p>
+popup('Размер всего образца',`<p>Измерьте ширину ${mode?"16 петель":"12 столбиков"} и высоту ${sampleSize()[1]} рядов в сантиметрах. Для каждой стороны разделим количество на длину и умножим на 10.</p>
 <div class="grid">${input('mw','Ширина, см','см')}${input('mh','Высота, см','см')}</div><p id="err" class="warn"></p>${next('Подставить плотность','applyGauge()')}${btn('Я посчитала на 10 см',"go(0);document.getElementById('g').focus()",'link')}`)
 }
 function applyGauge(){
 if(!num('mw')||!num('mh'))return $('#err').textContent='Нужны оба размера больше нуля.'
-s.sw=s.mw;s.sh=s.mh;s.g=String(+(120/num('mw')).toFixed(6));s.v=String(+(70/num('mh')).toFixed(6));s.sample=false;go(0);$('#results').scrollIntoView({block:'center'})
+s.sw=s.mw;s.sh=s.mh;s.g=String(+(sampleSize()[0]*10/num('mw')).toFixed(6));s.v=String(+(sampleSize()[1]*10/num('mh')).toFixed(6));s.sample=false;go(0);$('#results').scrollIntoView({block:'center'})
 }
