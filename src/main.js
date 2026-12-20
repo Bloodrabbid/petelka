@@ -23,6 +23,10 @@ bulb:'M9 18q0-2-2-4a7 7 0 1 1 10 0q-2 2-2 4zM10 21h4M12 18v-6m-2-2 2 2 2-2',
 pen:'M4 15L16 3q2-2 5 2v2L9 19l-6 2zM14 5l5 5M4 15l5 4',
 close:'M5 5l14 14M19 5L5 19',undo:'M4 10l6-6M4 10l6 6M5 10h10q8 0 5 7-1 3-6 3',
 sun:'M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.5 1.5m11.2 11.2 1.5 1.5M19.1 4.9l-1.5 1.5M6.4 17.6l-1.5 1.5',
+bag:'M5 8h14l1 13H4zM9 8V6a3 3 0 0 1 6 0v2',
+snow:'M12 2v20M3.3 7l17.4 10M20.7 7L3.3 17M9 4l3 2 3-2M9 20l3-2 3 2',
+drop:'M12 3q7 8 7 12a7 7 0 0 1-14 0q0-4 7-12',
+sparkle:'M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM19 3v4m-2-2h4',
 ball:'M19 12a8.5 8.5 0 1 1-17 0 8.5 8.5 0 1 1 17 0M3 16Q8 7 17 7M6 19Q10 10 18 10M10 20q2-6 9-7M5 6q3 0 6 3M3 9l5 2M16 19q3-2 4 0t3-1M14 5l4-4m0 6 4-3'
 }
 function icon(k,n=22){
@@ -31,8 +35,9 @@ return `<svg width="${n}" height="${n}" viewBox="0 0 24 24" fill="none" stroke="
 }
 const blank=()=>({r:0,i:0,done:false})
 const fresh=()=>({page:0,square:true,w:'38',h:'38',g:'',v:'',hook:'',yarn:'',sw:'',sh:'',grams:'',mw:'',mh:'',real:'',sample:false,test:blank(),piece:blank(),lesson:0,frame:0,assembly:0})
-const patterns=['Вафельный узор','Шахматка','Платочная вязка','Резинка 1 × 1']
-const projects=patterns.map(()=>fresh())
+const patterns=['Вафельный узор','Шахматка','Платочная вязка','Резинка 1 × 1','Свитер-паутинка']
+// The last project is a garment, not a swatch: it keeps its own measurements and progress.
+const projects=patterns.map((name,i)=>i===4?Object.assign(fresh(),sweaterDefaults()):fresh())
 let mode=0,previousKnit=1
 const storageKey=i=>i?'petelka.knit.'+i:'petelka1'
 try{
@@ -58,9 +63,7 @@ const sampleSize=()=>mode?[16,16]:[12,7]
 function switcher(){
 return '<div class="switcher">'+['Крючок','Спицы'].map((t,i)=>btn(icon(i?'needles':'hook',20)+t,'changeMode('+(i?previousKnit:0)+')',!!i===!!mode?'picked':'','aria-pressed="'+(!!i===!!mode)+'"')).join('')+'</div>'
 }
-function swatches(){
-return '<div class="swatches">'+[2,3,1].map(id=>btn('<span class="sampleArt photo'+id+'"></span>'+patterns[id],'changeMode('+id+',true)',id===mode?'chosen':'','aria-pressed="'+(id===mode)+'"')).join('')+'</div>'
-}
+function swatches(){return swChoice()}
 function save(){
 let saved=true
 try{localStorage.setItem(storageKey(mode),JSON.stringify(s));localStorage.setItem('petelka.mode',mode);localStorage.setItem('petelka.last',previousKnit)}catch{saved=false}
@@ -81,9 +84,9 @@ const kick=i=>`<div class="kicker"><span>Шаг ${i+1} из 4</span>${[0,1,2,3].
 const title=(i,t)=>`<div class="title">${kick(i)}<h1>${t}</h1></div>`
 function render(){
 stopPlayer();document.body.dataset.mode=mode
-$('header .wrap').innerHTML=`<div class="brand">${icon('ball',43)}Петелька</div><nav aria-label="Этапы">${['Форма','Как вязать','Вяжу','Сборка'].map((t,i)=>btn(icon(['form','book','ball','join'][i])+t,'go('+i+')',s.page===i?'on':'',s.page===i?'aria-current="step"':'')).join('')}</nav>${switcher()}`
+$('header .wrap').innerHTML=`<div class="brand">${icon('ball',43)}Петелька</div><nav aria-label="Этапы">${(mode===SWEATER?['Мерки','Приёмы','Вяжу','Уход']:['Форма','Как вязать','Вяжу','Сборка']).map((t,i)=>btn(icon(['form','book','ball','join'][i])+t,'go('+i+')',s.page===i?'on':'',s.page===i?'aria-current="step"':'')).join('')}</nav>${switcher()}`
 save()
-;[form,()=>lesson(),()=>work(),()=>assembly()][s.page]()
+;(mode===SWEATER?[swForm,()=>lesson(),swWork,swCare]:[form,()=>lesson(),()=>work(),()=>assembly()])[s.page]()
 keepAwake()
 }
 // The browser's back button walks through the screens and closes an open
@@ -140,6 +143,7 @@ save()
 if($('#results')&&['w','h','v','g'].includes(k))results()
 if($('#weight'))weight()
 if(k==='real')widthHint()
+if(mode===SWEATER){swResults();swShop()}
 }
 function choose(square){s.square=square;if(square){s.h=s.w;$('#h').value=s.h}shapes();results();weight();save()}
 function shapes(){

@@ -44,7 +44,7 @@ let labels=mode?knitShort:short,caption=mode?knitNames[l]:turn?names[l]:names[l]
 let stage=mode?knitScene(l,f):diagram(l,f)
 let label=wrong?'Ошибка':rl?'Ножка':turn?turnLegend[f]:mode&&l===3?'Дальняя петля':'Петля'
 let view=`<div class="stage">${stage}${btn(icon('expand',20),'openZoom()','magnify','aria-label="Увеличить движение"')}</div>`
-main.innerHTML=title(1,'Как вязать')+`<div class="cols lesson"><div class="card stack">
+main.innerHTML=title(1,mode===SWEATER?'Приёмы':'Как вязать')+`<div class="cols lesson"><div class="card stack">
 <div class="tabs lessonsList">${labels.map((t,i)=>btn(t,'selectLesson('+i+')',i===l?'on':'','aria-pressed="'+(i===l)+'"')).join('')}</div>
 <h2>${caption}</h2>
 ${rl?`<div class="tabs">${['Спереди','Сбоку','Ошибка'].map((t,i)=>btn(t,'viewAngle('+i+')',(wrong?2:side?1:0)===i?'on':'')).join('')}</div>`:''}
@@ -55,9 +55,9 @@ ${wrong?'':`<div class="player">${btn('','togglePlay()','play','id="play"')}<inp
 <div class="stack"><div class="card stack script"><div class="between"><span class="pill">${wrong?'Частая ошибка':`Кадр ${f+1} из ${steps.length}`}</span>${btn(icon('repeat',18)+'Повторить','selectLesson('+l+')','link')}</div>
 <h3>${wrong?'Крючок вошёл в верх петли':steps[f][0]}</h3><p class="steptext">${wrong?'Так получится обычный столбик. Выньте крючок и обведите им ножку справа налево. Обе дужки наверху остаются свободными.':steps[f][1]}</p>
 ${wrong?next('Посмотреть обхват','selectLesson(2,3)'):`<div class="tool">${btn(icon('back',18)+'Назад','stepLesson(-1)','outline',!f?'disabled':'')}${next(last?(final?'К вязанию':'Следующий урок'):'Дальше',last?(final?'go(2)':'selectLesson('+(l+1)+')'):'stepLesson(1)')}</div>`}
-</div>${btn(s.sample?'Вернуться к образцу':calc().ok?'К вязанию по рядам':'Связать образец',s.sample||calc().ok?'go(2)':'sampleInfo()','link')}
+</div>${mode===SWEATER?btn('К вязанию по шагам','go(2)','link'):btn(s.sample?'Вернуться к образцу':calc().ok?'К вязанию по рядам':'Связать образец',s.sample||calc().ok?'go(2)':'sampleInfo()','link')}
 ${rl?tip('В пушистой пряже ножку трудно увидеть. Нащупайте её пальцами и слегка раздвиньте соседние столбики.'):turn?tip('Пересчитывайте петли в конце каждого ряда. Стало меньше — пропущен верх подъёма. Стало больше — лишний столбик попал в первую петлю под подъёмом.','Если счёт не сходится'):mode?tip('Смотрите на место скрещивания кончиков. Если спица попала между волокнами, выньте её и подхватите петлю целиком.','Не расщепляйте нить'):''}
-</div></div>`
+</div></div>${mode===SWEATER?swLearnExtra():''}`
 hydrateWool(main);setPlayback()
 }
 

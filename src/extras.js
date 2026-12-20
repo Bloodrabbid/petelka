@@ -30,6 +30,11 @@ function buzz(pattern){try{if(navigator.userActivation?.hasBeenActive!==false)na
 window.addEventListener('keydown',e=>{
 if(e.metaKey||e.ctrlKey||e.altKey||dialog.open||e.target.closest('input,textarea,select,[contenteditable]'))return
 let onButton=e.target.closest('button,summary,a'),space=e.key===' '||e.key==='Enter'
+if(mode===SWEATER&&s.page===2){
+if(space&&!onButton){e.preventDefault();swTap()}
+if(e.key==='Backspace'){e.preventDefault();swBack()}
+return
+}
 if(s.page===2&&$('.control')){
 if(space&&!onButton){e.preventDefault();current().end?finishRow():tick()}
 if(e.key==='Backspace'){e.preventDefault();undo()}
