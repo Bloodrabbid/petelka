@@ -653,6 +653,8 @@ dialog a,.card a{color:var(--green);text-underline-offset:3px}
 .mineWork .control .primary{position:sticky;bottom:calc(78px + env(safe-area-inset-bottom));z-index:2;box-shadow:0 0 0 7px #e9f2eb,0 -12px 14px 4px #e9f2ebd9}
 .mineWork .control{padding-bottom:14px}
 }
+.modelList{display:grid;gap:6px}
+.modelList button{justify-content:flex-start;min-height:42px;font-size:14px;font-weight:500;text-align:left;overflow-wrap:anywhere}
 </style><body><header><div class="wrap"></div></header><main class="wrap"></main><dialog></dialog><script>const $=s=>document.querySelector(s), main=$('main'), dialog=$('dialog')
 const paths={
 needles:'M4 4l16 17M20 4L4 21M5 2a2 2 0 1 1-3 3 2 2 0 1 1 3-3ZM22 4a2 2 0 1 1-4 0 2 2 0 1 1 4 0Z',
@@ -2303,12 +2305,13 @@ function mineZoom(i){let list=draft?draft.src:up.imgs.map(x=>x.src);popup('Ор�
 const aiPresets=[
 ['Z.ai','https://api.z.ai/api/paas/v4','glm-4.6v-flash','z.ai','Бесплатная модель GLM, которая читает картинки.'],
 ['OpenRouter','https://openrouter.ai/api/v1','openrouter/free','openrouter.ai','Бесплатные модели разных фирм, до 50 запросов в день.'],
-['Zhipu','https://open.bigmodel.cn/api/paas/v4','glm-4.6v-flash','open.bigmodel.cn','Китайская площадка той же GLM. Вход по номеру телефона.'],
-['Свой','','','','Любой сервис с адресом в формате OpenAI.']]
+['Свой','','','','Любой сервис с адресом в формате OpenAI, который принимает запросы прямо с сайтов.']]
+// Only services that answer requests sent straight from a web page are listed.
+const CUSTOM=aiPresets.length-1
 let ai={preset:0,base:aiPresets[0][1],model:aiPresets[0][2],key:''}
 try{Object.assign(ai,JSON.parse(localStorage.getItem('petelka.ai'))||{})}catch{}
 for(const k of ['base','model','key'])if(typeof ai[k]!=='string')ai[k]=''
-if(!aiPresets[ai.preset])ai.preset=3
+if(!aiPresets[ai.preset])ai.preset=CUSTOM
 function aiKeep(){try{localStorage.setItem('petelka.ai',JSON.stringify(ai))}catch{}}
 const aiReady=()=>!!(ai.key.trim()&&ai.base.trim()&&ai.model.trim())
 const AI_PROMPT=`Ты помогаешь начинающей вязальщице. На входе схема или описание вязания: текст, фото или страницы PDF, на любом языке. Преврати её в пошаговую инструкцию на русском языке. Верни только JSON, без пояснений и без markdown.
@@ -2381,10 +2384,10 @@ if(t)try{return {raw:JSON.parse(t),partial:cutOff}}catch{}
 }
 return null
 }
-function aiSet(k,v){ai[k]=v;if(k!=='key'&&ai.preset<3&&v.trim()!==aiPresets[ai.preset][k==='base'?1:2])ai.preset=3;aiKeep()}
+function aiSet(k,v){ai[k]=v;if(k==='base'&&ai.preset<CUSTOM&&v.trim()!==aiPresets[ai.preset][1])ai.preset=CUSTOM;aiKeep()}
 function aiPick(i){
 ai.preset=i
-if(i<3){ai.base=aiPresets[i][1];ai.model=aiPresets[i][2]}
+if(i<CUSTOM){ai.base=aiPresets[i][1];ai.model=aiPresets[i][2]}
 aiKeep();aiSetup()
 }
 function aiPeek(button){
@@ -2398,14 +2401,35 @@ popup('Нейросеть для разбора',`<p class="small">Петель�
 <div class="tabs aiTabs">${aiPresets.map((x,i)=>btn(x[0],'aiPick('+i+')',i===ai.preset?'on':'','aria-pressed="'+(i===ai.preset)+'"')).join('')}</div>
 <p class="small">${p[4]}${p[3]?` Ключ выдают после регистрации на сайте <a href="https://${p[3]}" target="_blank" rel="noopener">${p[3]}</a>.`:''}</p>
 <div><label for="akey">Ключ</label><div class="secret"><input id="akey" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="300" value="${esc(ai.key)}" placeholder="Вставьте ключ" oninput="aiSet('key',this.value)">${btn('Показать','aiPeek(this)','link')}</div></div>
-<details${ai.preset===3?' open':''}><summary>${icon('pen',20)}&#8203;Адрес и модель${icon('down',19)}</summary><div class="stack">
+<details${ai.preset===CUSTOM?' open':''}><summary>${icon('pen',20)}&#8203;Адрес и модель${icon('down',19)}</summary><div class="stack">
 <div><label for="abase">Адрес сервиса</label><input id="abase" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="200" value="${esc(ai.base)}" placeholder="https://…/v1" oninput="aiSet('base',this.value)"></div>
 <div><label for="amodel">Модель</label><input id="amodel" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="120" value="${esc(ai.model)}" placeholder="Название модели" oninput="aiSet('model',this.value)"></div>
-<p class="small">Для фото и PDF модель должна уметь читать картинки.</p></div></details>
+<p class="small">Для фото и PDF модель должна уметь читать картинки.</p>${btn(icon('search',17)+'Подобрать бесплатную модель','aiModels()','link')}</div></details>
 <div id="aiState" aria-live="polite"></div>
 ${btn(icon('check',18)+'Проверить связь','aiPing()','outline wide')}
 ${next('Готово','dialog.close();render()')}
 <p class="small">Ключ хранится только в этом браузере. В код сайта он не попадает. Вместе со схемой он уходит только в выбранный сервис.${ai.key?' '+btn('Стереть ключ','aiForget()','link inline'):''}</p>`)
+}
+// Free models come and go, so the list is asked from the service itself.
+let aiList=[]
+async function aiModels(){
+let box=$('#aiState')
+box.innerHTML='<p class="small">Загружаю список моделей…</p>'
+let html='<p class="warn">Список моделей не загрузился.</p>'
+try{
+let base=ai.base.trim().replace(/\/+$/,'')
+if(!/^https:\/\/[^/]|^http:\/\/(localhost|127\.0\.0\.1)(:|\/|$)/.test(base))throw 0
+let all=(await (await fetch(base+'/models')).json()).data,priced=all.filter(m=>m&&m.pricing)
+let list=priced.filter(m=>+m.pricing.prompt===0&&+m.pricing.completion===0&&m.architecture?.input_modalities?.includes('image')).slice(0,12)
+aiList=list.map(m=>cut(m.id,120))
+html=list.length?'<p class="small">Бесплатные модели, которые читают картинки. Нажмите, чтобы выбрать:</p><div class="modelList">'+list.map((m,i)=>btn(esc(cut(m.name||m.id,70)),'aiModel('+i+')','outline')).join('')+'</div>':priced.length?'<p class="small">Бесплатных моделей с чтением картинок у сервиса сейчас нет.</p>':'<p class="small">Сервис не сообщает, какие модели бесплатные. Посмотрите на его сайте.</p>'
+}catch{}
+if($('#aiState'))$('#aiState').innerHTML=html
+}
+function aiModel(i){
+ai.model=aiList[i];aiKeep();aiSetup()
+$('dialog details').open=true
+$('#aiState').innerHTML='<p class="fine">'+icon('check',17)+'Модель выбрана: '+esc(ai.model)+'</p>'
 }
 async function aiPing(){
 $('#aiState').innerHTML='<p class="small">Проверяю связь…</p>'

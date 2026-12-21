@@ -467,3 +467,5 @@ dialog a,.card a{color:var(--green);text-underline-offset:3px}
 .mineWork .control .primary{position:sticky;bottom:calc(78px + env(safe-area-inset-bottom));z-index:2;box-shadow:0 0 0 7px #e9f2eb,0 -12px 14px 4px #e9f2ebd9}
 .mineWork .control{padding-bottom:14px}
 }
+.modelList{display:grid;gap:6px}
+.modelList button{justify-content:flex-start;min-height:42px;font-size:14px;font-weight:500;text-align:left;overflow-wrap:anywhere}
