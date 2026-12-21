@@ -346,3 +346,124 @@ main:has(.swWork) h1{margin:0;font-size:27px}
 main:has(.swWork) .kicker{display:none}
 }
 #mohair{scroll-margin-top:16px}
+/* Мои схемы: загрузка, проверка разбора, вязание по шагам, словарь */
+textarea{display:block;width:100%;margin-top:7px;padding:12px 14px;font:inherit;line-height:1.4;color:var(--ink);background:#fff;border:1px solid #dad6cd;border-radius:12px;resize:vertical}
+textarea:focus-visible{outline:3px solid #ca8857;outline-offset:2px}
+textarea::placeholder{color:#918e86}
+.cover+.project{margin-top:0}
+.mineArt{color:var(--green);background:var(--mint)!important}
+.wide{width:100%}
+.inline{display:inline;min-height:0;padding:0;font-size:inherit;text-decoration:underline;text-underline-offset:3px}
+.danger{color:#983822}
+.fine{display:flex;gap:7px;align-items:flex-start;color:var(--green);font-weight:500}
+.fine svg{margin-top:3px}
+.warn small,.fine small{display:block;margin-top:4px;font-weight:400;overflow-wrap:anywhere}
+.narrow{max-width:560px}
+.mineItem{display:flex;width:100%;justify-content:flex-start;gap:14px;padding:14px 16px;text-align:left;font-weight:400;border-radius:18px}
+.mineItem.on{border:2px solid var(--green)}
+.mineItem .grow{flex:1;min-width:0;display:grid;gap:5px}
+.mineItem b{font-size:17px;overflow-wrap:anywhere}
+.mineItem small{font-size:14px}
+.mineItem progress{height:5px}
+.mineItem>svg{color:var(--muted)}
+.mineList{gap:10px}
+.toolMark{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:13px;color:var(--green);background:var(--mint)}
+.addTabs button,.aiTabs button,.dictTabs button,.toolTabs button{min-height:42px;padding:0 6px}
+.drop{position:relative;display:grid;justify-items:center;gap:2px;margin:0;padding:20px 12px;text-align:center;color:var(--green);background:#f4f8f4;border:1.6px dashed #a9c8b8;border-radius:16px;cursor:pointer}
+.drop:hover,.drop:focus-within{background:var(--mint)}
+.drop b{font-size:17px}
+.drop span{font-size:14px;font-weight:400;color:var(--muted)}
+.drop input,.fileLink input{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;opacity:0;cursor:pointer}
+.fileLink{position:relative;justify-content:center;min-height:44px;cursor:pointer}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
+.thumb{display:grid;gap:4px;min-width:0}
+.thumb button{padding:0;min-height:0}
+.thumb img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px;border:1px solid var(--line);background:#fff}
+.thumb .pick{gap:4px;min-height:30px;font-size:12px;font-weight:500;color:var(--green);border-radius:8px}
+.thumb.off img{opacity:.35}
+.thumb.off .pick{color:var(--muted)}
+.origs{display:grid;gap:10px;overflow:auto}
+.origs img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line);cursor:zoom-in}
+.origs img.zoomed{width:240%;max-width:none;cursor:zoom-out}
+.busy{display:flex;gap:14px;align-items:center;padding:16px;border-radius:16px;background:var(--mint)}
+.busy b{display:block}
+.busy span{font-size:14px;color:#52665b}
+.spin{flex:none;width:26px;height:26px;border-radius:50%;border:3px solid #c5dccd;border-top-color:var(--green);animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.spin{animation-duration:4s}}
+.rawAnswer summary{font-size:14px;font-weight:500;color:var(--muted);min-height:36px}
+.rawAnswer pre{margin:0;padding:12px;max-height:220px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;border-radius:12px;background:#f6f2e9}
+.secret{display:flex;align-items:center;gap:8px}
+.secret input{flex:1}
+.secret .link{flex:none;margin-top:7px}
+.how ol{display:grid;gap:8px;font-size:15px}
+.how li+li{margin-top:0}
+.doubts{background:#fdf3e7;border-color:#efd9bf}
+.doubts h2 svg{color:#b46535}
+.doubts ul,.notes{display:grid;gap:8px;margin:0;padding-left:20px;font-size:15px}
+.doubts li+li,.notes li+li{margin-top:0}
+.reviewStage summary span{min-width:0;overflow-wrap:anywhere}
+.reviewStage summary small{flex:none;min-width:26px;padding:2px 8px;border-radius:20px;text-align:center;font-weight:600;color:var(--green);background:var(--mint)}
+.review{display:grid;gap:0;padding:0 0 8px;list-style:none}
+.review li{display:grid;gap:3px;padding:11px 0;border-top:1px solid var(--line);font-size:15px}
+.review li+li{margin-top:0}
+.review b{font-size:14px;color:var(--green)}
+.review span{font-weight:500;overflow-wrap:anywhere}
+.review small{font-size:14px;line-height:1.4}
+.review em{display:flex;gap:6px;align-items:flex-start;margin-top:3px;padding:7px 9px;border-radius:9px;font-size:14px;font-style:normal;color:#7a4a2a;background:#faecde}
+.review em svg{margin-top:2px}
+.shaky b{color:#a2551f}
+.lead{font-size:17px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.facts div{display:grid;gap:2px;padding:10px 12px;border-radius:13px;background:#f6f2e9}
+.facts span{font-size:13px;color:var(--muted)}
+.facts b{font-size:15px;overflow-wrap:anywhere}
+.abbr td:first-child{white-space:nowrap}
+.actions{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px}
+.term{display:inline;min-height:0;padding:0;border-radius:4px;font:inherit;color:inherit;text-decoration:underline dotted #7fa594;text-decoration-thickness:1.5px;text-underline-offset:4px}
+.mineWork .focus{overflow-wrap:anywhere}
+.mineWork .focus.mid{font-size:21px;line-height:1.25}
+.mineWork .focus.long{font-size:17px;font-weight:600;line-height:1.35}
+.mineWork .now h2{font-size:17px;color:#52665b}
+.mineWork .explain{overflow-wrap:anywhere}
+.mineWork .control .warn.soft{margin:0}
+.checkLine{display:flex;gap:6px;align-items:flex-start;font-size:15px;font-weight:500;color:var(--green)}
+.checkLine svg{margin-top:3px}
+main:has(.mineWork) h1{overflow-wrap:anywhere}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{padding:4px 11px;border-radius:20px;font-weight:600;color:var(--green);background:var(--mint)}
+.search{position:relative}
+.search svg{position:absolute;left:14px;top:22px;color:var(--muted);pointer-events:none}
+.search input{padding-left:44px}
+.word{border-top:1px solid var(--line)}
+.word summary{gap:10px;min-height:48px;font-size:15px;font-weight:400}
+.word summary b{flex:none;min-width:74px;color:var(--green)}
+.word summary span{min-width:0}
+.word[open]>summary{margin-bottom:0}
+.word p{padding:0 0 8px;font-size:15px;color:#4d4a43}
+.word .row{justify-content:space-between;padding-bottom:10px}
+.word .row:empty{display:none}
+.sizes{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.conv .metric strong{font-size:27px}
+.conv details{margin:-4px 0}
+.conv summary{font-size:15px}
+@media(max-width:780px){
+.mineItem{padding:12px 13px;gap:11px}
+.mineItem b{font-size:16px}
+.mineWork .focus.mid{font-size:20px}
+main:has(.mineWork) h1{font-size:23px}
+.dictCols .conv{order:-1}
+.word summary b{min-width:64px}
+}
+@media(max-width:520px){
+.addTabs button{font-size:14px}
+.aiTabs button{font-size:13px;padding:0 2px}
+.facts{grid-template-columns:1fr 1fr}
+}
+.mineWork .focus{display:block}
+dialog a,.card a{color:var(--green);text-underline-offset:3px}
+@media(max-width:780px){
+/* Explanations from a neural network can be long, so the main button stays in reach. */
+.mineWork .control .primary{position:sticky;bottom:calc(78px + env(safe-area-inset-bottom));z-index:2;box-shadow:0 0 0 7px #e9f2eb,0 -12px 14px 4px #e9f2ebd9}
+.mineWork .control{padding-bottom:14px}
+}

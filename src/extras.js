@@ -24,7 +24,7 @@ function toggleAwake(){
 awake=!awake
 try{localStorage.setItem('petelka.awake',awake?'1':'0')}catch{}
 keepAwake()
-if(s.page===2)work()
+if(s.page===2)(mode===MINE?mineWork:mode===SWEATER?swWork:work)()
 }
 function buzz(pattern){try{if(navigator.userActivation?.hasBeenActive!==false)navigator.vibrate?.(pattern)}catch{}}
 window.addEventListener('keydown',e=>{
@@ -33,6 +33,12 @@ let onButton=e.target.closest('button,summary,a'),space=e.key===' '||e.key==='En
 if(mode===SWEATER&&s.page===2){
 if(space&&!onButton){e.preventDefault();swTap()}
 if(e.key==='Backspace'){e.preventDefault();swBack()}
+return
+}
+if(mode===MINE){
+if(s.page!==2||!mineItem())return
+if(space&&!onButton){e.preventDefault();mineTap()}
+if(e.key==='Backspace'){e.preventDefault();mineBack()}
 return
 }
 if(s.page===2&&$('.control')){

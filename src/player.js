@@ -55,7 +55,7 @@ ${wrong?'':`<div class="player">${btn('','togglePlay()','play','id="play"')}<inp
 <div class="stack"><div class="card stack script"><div class="between"><span class="pill">${wrong?'Частая ошибка':`Кадр ${f+1} из ${steps.length}`}</span>${btn(icon('repeat',18)+'Повторить','selectLesson('+l+')','link')}</div>
 <h3>${wrong?'Крючок вошёл в верх петли':steps[f][0]}</h3><p class="steptext">${wrong?'Так получится обычный столбик. Выньте крючок и обведите им ножку справа налево. Обе дужки наверху остаются свободными.':steps[f][1]}</p>
 ${wrong?next('Посмотреть обхват','selectLesson(2,3)'):`<div class="tool">${btn(icon('back',18)+'Назад','stepLesson(-1)','outline',!f?'disabled':'')}${next(last?(final?'К вязанию':'Следующий урок'):'Дальше',last?(final?'go(2)':'selectLesson('+(l+1)+')'):'stepLesson(1)')}</div>`}
-</div>${mode===SWEATER?btn('К вязанию по шагам','go(2)','link'):btn(s.sample?'Вернуться к образцу':calc().ok?'К вязанию по рядам':'Связать образец',s.sample||calc().ok?'go(2)':'sampleInfo()','link')}
+</div>${mineReturn()}${mode===SWEATER?btn('К вязанию по шагам','go(2)','link'):btn(s.sample?'Вернуться к образцу':calc().ok?'К вязанию по рядам':'Связать образец',s.sample||calc().ok?'go(2)':'sampleInfo()','link')}
 ${rl?tip('В пушистой пряже ножку трудно увидеть. Нащупайте её пальцами и слегка раздвиньте соседние столбики.'):turn?tip('Пересчитывайте петли в конце каждого ряда. Стало меньше — пропущен верх подъёма. Стало больше — лишний столбик попал в первую петлю под подъёмом.','Если счёт не сходится'):mode?tip('Смотрите на место скрещивания кончиков. Если спица попала между волокнами, выньте её и подхватите петлю целиком.','Не расщепляйте нить'):''}
 </div></div>${mode===SWEATER?swLearnExtra():''}`
 hydrateWool(main);setPlayback()

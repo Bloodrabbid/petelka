@@ -532,6 +532,127 @@ main:has(.swWork) h1{margin:0;font-size:27px}
 main:has(.swWork) .kicker{display:none}
 }
 #mohair{scroll-margin-top:16px}
+/* Мои схемы: загрузка, проверка разбора, вязание по шагам, словарь */
+textarea{display:block;width:100%;margin-top:7px;padding:12px 14px;font:inherit;line-height:1.4;color:var(--ink);background:#fff;border:1px solid #dad6cd;border-radius:12px;resize:vertical}
+textarea:focus-visible{outline:3px solid #ca8857;outline-offset:2px}
+textarea::placeholder{color:#918e86}
+.cover+.project{margin-top:0}
+.mineArt{color:var(--green);background:var(--mint)!important}
+.wide{width:100%}
+.inline{display:inline;min-height:0;padding:0;font-size:inherit;text-decoration:underline;text-underline-offset:3px}
+.danger{color:#983822}
+.fine{display:flex;gap:7px;align-items:flex-start;color:var(--green);font-weight:500}
+.fine svg{margin-top:3px}
+.warn small,.fine small{display:block;margin-top:4px;font-weight:400;overflow-wrap:anywhere}
+.narrow{max-width:560px}
+.mineItem{display:flex;width:100%;justify-content:flex-start;gap:14px;padding:14px 16px;text-align:left;font-weight:400;border-radius:18px}
+.mineItem.on{border:2px solid var(--green)}
+.mineItem .grow{flex:1;min-width:0;display:grid;gap:5px}
+.mineItem b{font-size:17px;overflow-wrap:anywhere}
+.mineItem small{font-size:14px}
+.mineItem progress{height:5px}
+.mineItem>svg{color:var(--muted)}
+.mineList{gap:10px}
+.toolMark{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:13px;color:var(--green);background:var(--mint)}
+.addTabs button,.aiTabs button,.dictTabs button,.toolTabs button{min-height:42px;padding:0 6px}
+.drop{position:relative;display:grid;justify-items:center;gap:2px;margin:0;padding:20px 12px;text-align:center;color:var(--green);background:#f4f8f4;border:1.6px dashed #a9c8b8;border-radius:16px;cursor:pointer}
+.drop:hover,.drop:focus-within{background:var(--mint)}
+.drop b{font-size:17px}
+.drop span{font-size:14px;font-weight:400;color:var(--muted)}
+.drop input,.fileLink input{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;opacity:0;cursor:pointer}
+.fileLink{position:relative;justify-content:center;min-height:44px;cursor:pointer}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
+.thumb{display:grid;gap:4px;min-width:0}
+.thumb button{padding:0;min-height:0}
+.thumb img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px;border:1px solid var(--line);background:#fff}
+.thumb .pick{gap:4px;min-height:30px;font-size:12px;font-weight:500;color:var(--green);border-radius:8px}
+.thumb.off img{opacity:.35}
+.thumb.off .pick{color:var(--muted)}
+.origs{display:grid;gap:10px;overflow:auto}
+.origs img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line);cursor:zoom-in}
+.origs img.zoomed{width:240%;max-width:none;cursor:zoom-out}
+.busy{display:flex;gap:14px;align-items:center;padding:16px;border-radius:16px;background:var(--mint)}
+.busy b{display:block}
+.busy span{font-size:14px;color:#52665b}
+.spin{flex:none;width:26px;height:26px;border-radius:50%;border:3px solid #c5dccd;border-top-color:var(--green);animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.spin{animation-duration:4s}}
+.rawAnswer summary{font-size:14px;font-weight:500;color:var(--muted);min-height:36px}
+.rawAnswer pre{margin:0;padding:12px;max-height:220px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;border-radius:12px;background:#f6f2e9}
+.secret{display:flex;align-items:center;gap:8px}
+.secret input{flex:1}
+.secret .link{flex:none;margin-top:7px}
+.how ol{display:grid;gap:8px;font-size:15px}
+.how li+li{margin-top:0}
+.doubts{background:#fdf3e7;border-color:#efd9bf}
+.doubts h2 svg{color:#b46535}
+.doubts ul,.notes{display:grid;gap:8px;margin:0;padding-left:20px;font-size:15px}
+.doubts li+li,.notes li+li{margin-top:0}
+.reviewStage summary span{min-width:0;overflow-wrap:anywhere}
+.reviewStage summary small{flex:none;min-width:26px;padding:2px 8px;border-radius:20px;text-align:center;font-weight:600;color:var(--green);background:var(--mint)}
+.review{display:grid;gap:0;padding:0 0 8px;list-style:none}
+.review li{display:grid;gap:3px;padding:11px 0;border-top:1px solid var(--line);font-size:15px}
+.review li+li{margin-top:0}
+.review b{font-size:14px;color:var(--green)}
+.review span{font-weight:500;overflow-wrap:anywhere}
+.review small{font-size:14px;line-height:1.4}
+.review em{display:flex;gap:6px;align-items:flex-start;margin-top:3px;padding:7px 9px;border-radius:9px;font-size:14px;font-style:normal;color:#7a4a2a;background:#faecde}
+.review em svg{margin-top:2px}
+.shaky b{color:#a2551f}
+.lead{font-size:17px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.facts div{display:grid;gap:2px;padding:10px 12px;border-radius:13px;background:#f6f2e9}
+.facts span{font-size:13px;color:var(--muted)}
+.facts b{font-size:15px;overflow-wrap:anywhere}
+.abbr td:first-child{white-space:nowrap}
+.actions{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px}
+.term{display:inline;min-height:0;padding:0;border-radius:4px;font:inherit;color:inherit;text-decoration:underline dotted #7fa594;text-decoration-thickness:1.5px;text-underline-offset:4px}
+.mineWork .focus{overflow-wrap:anywhere}
+.mineWork .focus.mid{font-size:21px;line-height:1.25}
+.mineWork .focus.long{font-size:17px;font-weight:600;line-height:1.35}
+.mineWork .now h2{font-size:17px;color:#52665b}
+.mineWork .explain{overflow-wrap:anywhere}
+.mineWork .control .warn.soft{margin:0}
+.checkLine{display:flex;gap:6px;align-items:flex-start;font-size:15px;font-weight:500;color:var(--green)}
+.checkLine svg{margin-top:3px}
+main:has(.mineWork) h1{overflow-wrap:anywhere}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{padding:4px 11px;border-radius:20px;font-weight:600;color:var(--green);background:var(--mint)}
+.search{position:relative}
+.search svg{position:absolute;left:14px;top:22px;color:var(--muted);pointer-events:none}
+.search input{padding-left:44px}
+.word{border-top:1px solid var(--line)}
+.word summary{gap:10px;min-height:48px;font-size:15px;font-weight:400}
+.word summary b{flex:none;min-width:74px;color:var(--green)}
+.word summary span{min-width:0}
+.word[open]>summary{margin-bottom:0}
+.word p{padding:0 0 8px;font-size:15px;color:#4d4a43}
+.word .row{justify-content:space-between;padding-bottom:10px}
+.word .row:empty{display:none}
+.sizes{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.conv .metric strong{font-size:27px}
+.conv details{margin:-4px 0}
+.conv summary{font-size:15px}
+@media(max-width:780px){
+.mineItem{padding:12px 13px;gap:11px}
+.mineItem b{font-size:16px}
+.mineWork .focus.mid{font-size:20px}
+main:has(.mineWork) h1{font-size:23px}
+.dictCols .conv{order:-1}
+.word summary b{min-width:64px}
+}
+@media(max-width:520px){
+.addTabs button{font-size:14px}
+.aiTabs button{font-size:13px;padding:0 2px}
+.facts{grid-template-columns:1fr 1fr}
+}
+.mineWork .focus{display:block}
+dialog a,.card a{color:var(--green);text-underline-offset:3px}
+@media(max-width:780px){
+/* Explanations from a neural network can be long, so the main button stays in reach. */
+.mineWork .control .primary{position:sticky;bottom:calc(78px + env(safe-area-inset-bottom));z-index:2;box-shadow:0 0 0 7px #e9f2eb,0 -12px 14px 4px #e9f2ebd9}
+.mineWork .control{padding-bottom:14px}
+}
 </style><body><header><div class="wrap"></div></header><main class="wrap"></main><dialog></dialog><script>const $=s=>document.querySelector(s), main=$('main'), dialog=$('dialog')
 const paths={
 needles:'M4 4l16 17M20 4L4 21M5 2a2 2 0 1 1-3 3 2 2 0 1 1 3-3ZM22 4a2 2 0 1 1-4 0 2 2 0 1 1 4 0Z',
@@ -561,6 +682,12 @@ bag:'M5 8h14l1 13H4zM9 8V6a3 3 0 0 1 6 0v2',
 snow:'M12 2v20M3.3 7l17.4 10M20.7 7L3.3 17M9 4l3 2 3-2M9 20l3-2 3 2',
 drop:'M12 3q7 8 7 12a7 7 0 0 1-14 0q0-4 7-12',
 sparkle:'M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM19 3v4m-2-2h4',
+upload:'M12 16V4m-5 5 5-5 5 5M4 16v3q0 2 2 2h12q2 0 2-2v-3',
+trash:'M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14M10 11v6m4-6v6',
+copy:'M9 8h11v13H9zM15 8V3H4v13h5',
+key:'M21 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M14.2 10.8L4 21M7 18l2.5 2.5M10.5 14.5l2.5 2.5',
+image:'M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M15 9v.1',
+search:'M17 11a6 6 0 1 1-12 0 6 6 0 1 1 12 0M15.5 15.5L21 21',
 ball:'M19 12a8.5 8.5 0 1 1-17 0 8.5 8.5 0 1 1 17 0M3 16Q8 7 17 7M6 19Q10 10 18 10M10 20q2-6 9-7M5 6q3 0 6 3M3 9l5 2M16 19q3-2 4 0t3-1M14 5l4-4m0 6 4-3'
 }
 function icon(k,n=22){
@@ -569,24 +696,27 @@ return `<svg width="${n}" height="${n}" viewBox="0 0 24 24" fill="none" stroke="
 }
 const blank=()=>({r:0,i:0,done:false})
 const fresh=()=>({page:0,square:true,w:'38',h:'38',g:'',v:'',hook:'',yarn:'',sw:'',sh:'',grams:'',mw:'',mh:'',real:'',sample:false,test:blank(),piece:blank(),lesson:0,frame:0,assembly:0})
-const patterns=['Вафельный узор','Шахматка','Платочная вязка','Резинка 1 × 1','Свитер-паутинка']
-// The last project is a garment, not a swatch: it keeps its own measurements and progress.
-const projects=patterns.map((name,i)=>i===4?Object.assign(fresh(),sweaterDefaults()):fresh())
+const patterns=['Вафельный узор','Шахматка','Платочная вязка','Резинка 1 × 1','Свитер-паутинка','Мои схемы']
+// Project 4 is a garment with its own measurements and progress. Project 5 is the
+// section for the user's own patterns: it keeps only the screen and the converter fields.
+const MINE=5
+const projects=patterns.map((name,i)=>i===4?Object.assign(fresh(),sweaterDefaults()):i===MINE?Object.assign(fresh(),{dq:'',dw:0,ca:'',cb:'',cn:'',cm:'',ck:''}):fresh())
 let mode=0,previousKnit=1
 const storageKey=i=>i?'petelka.knit.'+i:'petelka1'
 try{
 projects.forEach((o,i)=>Object.assign(o,JSON.parse(localStorage.getItem(storageKey(i)))||{}))
 mode=Number(localStorage.getItem('petelka.mode'))||0
 if(!projects[mode])mode=0
-previousKnit=mode||Number(localStorage.getItem('petelka.last'))||1
+previousKnit=(mode<MINE&&mode)||Number(localStorage.getItem('petelka.last'))||1
+if(!(previousKnit>0&&previousKnit<MINE))previousKnit=1
 }catch{}
 let s=projects[mode]
 if(!(s.page>=0&&s.page<4))s.page=0
 function changeMode(id,pattern=false){
 if(id===mode)return
-let page=pattern?0:s.page
+let page=pattern||id===MINE||mode===MINE?0:s.page
 stopPlayer();save()
-mode=id;if(id)previousKnit=id
+mode=id;if(id&&id!==MINE)previousKnit=id
 s=projects[id];wrong=side=false
 s.page=page
 render()
@@ -595,7 +725,9 @@ if(!pattern)window.scrollTo(0,0)
 const multiple=()=>[3,4,1,2][mode]
 const sampleSize=()=>mode?[16,16]:[12,7]
 function switcher(){
-return '<div class="switcher">'+['Крючок','Спицы'].map((t,i)=>btn(icon(i?'needles':'hook',20)+t,'changeMode('+(i?previousKnit:0)+')',!!i===!!mode?'picked':'','aria-pressed="'+(!!i===!!mode)+'"')).join('')+'</div>'
+// In «Мои схемы» the switch shows the tool of the open pattern, if there is one.
+let tool=mode===MINE?mineTool():mode?'needles':'hook'
+return '<div class="switcher">'+['Крючок','Спицы'].map((t,i)=>{let on=tool===(i?'needles':'hook');return btn(icon(i?'needles':'hook',20)+t,'changeMode('+(i?previousKnit:0)+')',on?'picked':'','aria-pressed="'+on+'"')}).join('')+'</div>'
 }
 function swatches(){return swChoice()}
 function save(){
@@ -618,9 +750,9 @@ const kick=i=>`<div class="kicker"><span>Шаг ${i+1} из 4</span>${[0,1,2,3].
 const title=(i,t)=>`<div class="title">${kick(i)}<h1>${t}</h1></div>`
 function render(){
 stopPlayer();document.body.dataset.mode=mode
-$('header .wrap').innerHTML=`<div class="brand">${icon('ball',43)}Петелька</div><nav aria-label="Этапы">${(mode===SWEATER?['Мерки','Приёмы','Вяжу','Уход']:['Форма','Как вязать','Вяжу','Сборка']).map((t,i)=>btn(icon(['form','book','ball','join'][i])+t,'go('+i+')',s.page===i?'on':'',s.page===i?'aria-current="step"':'')).join('')}</nav>${switcher()}`
+$('header .wrap').innerHTML=`<div class="brand">${icon('ball',43)}Петелька</div><nav aria-label="Этапы">${(mode===MINE?['Схемы','Обзор','Вяжу','Словарь']:mode===SWEATER?['Мерки','Приёмы','Вяжу','Уход']:['Форма','Как вязать','Вяжу','Сборка']).map((t,i)=>btn(icon(['form','book','ball','join'][i])+t,'go('+i+')',s.page===i?'on':'',s.page===i?'aria-current="step"':'')).join('')}</nav>${switcher()}`
 save()
-;(mode===SWEATER?[swForm,()=>lesson(),swWork,swCare]:[form,()=>lesson(),()=>work(),()=>assembly()])[s.page]()
+;(mode===MINE?[mineHome,mineAbout,mineWork,dictPage]:mode===SWEATER?[swForm,()=>lesson(),swWork,swCare]:[form,()=>lesson(),()=>work(),()=>assembly()])[s.page]()
 keepAwake()
 }
 // The browser's back button walks through the screens and closes an open
@@ -678,6 +810,7 @@ if($('#results')&&['w','h','v','g'].includes(k))results()
 if($('#weight'))weight()
 if(k==='real')widthHint()
 if(mode===SWEATER){swResults();swShop()}
+if(mode===MINE)mineUpdate(k)
 }
 function choose(square){s.square=square;if(square){s.h=s.w;$('#h').value=s.h}shapes();results();weight();save()}
 function shapes(){
@@ -691,7 +824,7 @@ main.innerHTML=`<section class="cover"><div class="macro photo${mode}"></div><di
 ${kick(0)}<h1>${mode===0?'Вафельный <em>узор</em>':patterns[mode]}</h1>
 <p>${['Рельефные ячейки крючком','Квадраты из лицевых и изнаночных петель','Только лицевые петли в каждом ряду','Чередуйте лицевые и изнаночные петли'][mode]}</p>
 <div class="row">${btn(icon('play',19)+'Смотреть урок','watchIntro()','watch')}${btn(icon('density',18)+'Схема узора','reference()','openMap')}</div></div></section>
-${mode?swatches():''}
+${mode?swatches():mineCard()}
 <div class="cols"><section class="card form">
 ${heading('ruler','Форма и размер')}
 <div class="grid shapes"></div>
@@ -1237,7 +1370,7 @@ ${wrong?'':`<div class="player">${btn('','togglePlay()','play','id="play"')}<inp
 <div class="stack"><div class="card stack script"><div class="between"><span class="pill">${wrong?'Частая ошибка':`Кадр ${f+1} из ${steps.length}`}</span>${btn(icon('repeat',18)+'Повторить','selectLesson('+l+')','link')}</div>
 <h3>${wrong?'Крючок вошёл в верх петли':steps[f][0]}</h3><p class="steptext">${wrong?'Так получится обычный столбик. Выньте крючок и обведите им ножку справа налево. Обе дужки наверху остаются свободными.':steps[f][1]}</p>
 ${wrong?next('Посмотреть обхват','selectLesson(2,3)'):`<div class="tool">${btn(icon('back',18)+'Назад','stepLesson(-1)','outline',!f?'disabled':'')}${next(last?(final?'К вязанию':'Следующий урок'):'Дальше',last?(final?'go(2)':'selectLesson('+(l+1)+')'):'stepLesson(1)')}</div>`}
-</div>${mode===SWEATER?btn('К вязанию по шагам','go(2)','link'):btn(s.sample?'Вернуться к образцу':calc().ok?'К вязанию по рядам':'Связать образец',s.sample||calc().ok?'go(2)':'sampleInfo()','link')}
+</div>${mineReturn()}${mode===SWEATER?btn('К вязанию по шагам','go(2)','link'):btn(s.sample?'Вернуться к образцу':calc().ok?'К вязанию по рядам':'Связать образец',s.sample||calc().ok?'go(2)':'sampleInfo()','link')}
 ${rl?tip('В пушистой пряже ножку трудно увидеть. Нащупайте её пальцами и слегка раздвиньте соседние столбики.'):turn?tip('Пересчитывайте петли в конце каждого ряда. Стало меньше — пропущен верх подъёма. Стало больше — лишний столбик попал в первую петлю под подъёмом.','Если счёт не сходится'):mode?tip('Смотрите на место скрещивания кончиков. Если спица попала между волокнами, выньте её и подхватите петлю целиком.','Не расщепляйте нить'):''}
 </div></div>${mode===SWEATER?swLearnExtra():''}`
 hydrateWool(main);setPlayback()
@@ -1620,7 +1753,8 @@ return `<section class="stack swBlock"><h2>${icon('book',25)}Приёмы для
 // ---------- Экран «Мерки» ----------
 function swChoice(){
 return `<div class="swatches">${[2,3,1].map(id=>btn('<span class="sampleArt photo'+id+'"></span>'+patterns[id],'changeMode('+id+',true)',id===mode?'chosen':'','aria-pressed="'+(id===mode)+'"')).join('')}</div>
-${btn('<span class="sampleArt art">'+sweaterSvg()+'</span><span><b>Свитер-паутинка</b><small>Проект из кид-мохера: мерки, расчёт, вязание по шагам</small></span>','changeMode('+SWEATER+',true)','project'+(mode===SWEATER?' chosen':''),'aria-pressed="'+(mode===SWEATER)+'"')}`
+${btn('<span class="sampleArt art">'+sweaterSvg()+'</span><span><b>Свитер-паутинка</b><small>Проект из кид-мохера: мерки, расчёт, вязание по шагам</small></span>','changeMode('+SWEATER+',true)','project'+(mode===SWEATER?' chosen':''),'aria-pressed="'+(mode===SWEATER)+'"')}
+${mineCard()}`
 }
 function swForm(){
 main.innerHTML=`<section class="cover swCover"><div class="macro art">${sweaterSvg()}</div><div class="intro">
@@ -1822,6 +1956,811 @@ popup('Пайетки: шпаргалка',`<div class="checks static">${[['Па
 <ul class="plain"><li><b>Сторона.</b> Пайетки чаще ложатся на изнанку петли. Поправляйте их пальцем каждые несколько рядов или сделайте лицом изнаночную гладь.</li><li><b>Края.</b> Набор, резинки и закрытие вяжите без пайеточной нити, иначе край колет шею и подмышки.</li><li><b>Метраж.</b> Пайеточной нити нужно столько же метров, сколько пряжи-компаньона в одну нить.</li><li><b>Образец обязателен.</b> Распускать такое полотно ещё труднее, чем мохер.</li><li><b>Носка и стирка.</b> Поверх топа или рубашки. Стирка руками, наизнанку, без выкручивания и утюга.</li><li><b>Конструкция.</b> Жилет с проймами вяжется снизу вверх: по кругу до подмышек, дальше перед и спинка отдельно. Плечо шириной 6–7 см лежит на месте и не спадает.</li></ul>`)
 }
 
+// Словарь сокращений и конвертер.
+// k — написания, которые встречаются в схемах; w — для чего: h крючок, n спицы, b оба;
+// l — встроенный урок [режим, номер]; tech — картинка из приёмов свитера.
+const dict=[
+// Крючок
+{k:['ВП','возд. п.'],t:'Воздушная петля',d:'Накиньте нить на крючок и протяните её через петлю на крючке. Из таких петель состоит начальная цепочка.',w:'h',l:[0,0]},
+{k:['СС','соед. ст.','соед. столбик'],t:'Соединительный столбик',d:'Введите крючок в петлю, захватите нить и протяните её сразу и через петлю, и через петлю на крючке. Высоты он не даёт: им замыкают круг или переходят к нужному месту.',w:'h'},
+{k:['СБН','ст. б/н','ст б/н','ст.б/н'],t:'Столбик без накида',d:'Введите крючок в петлю и вытяните нить: на крючке две петли. Захватите нить и протяните её через обе.',w:'h'},
+{k:['ПССН','ПСН','полуст. с/н'],t:'Полустолбик с накидом',d:'Сделайте накид, введите крючок в петлю и вытяните нить: на крючке три петли. Захватите нить и протяните её через все три.',w:'h'},
+{k:['ССН','ст. с/н','ст с/н','ст.с/н'],t:'Столбик с накидом',d:'Сделайте накид, введите крючок в петлю и вытяните нить: на крючке три петли. Провяжите две петли, затем оставшиеся две.',w:'h',l:[0,1]},
+{k:['СС2Н','ст. с 2/н','ст. с 2 накидами'],t:'Столбик с двумя накидами',d:'Сделайте два накида, введите крючок и вытяните нить: на крючке четыре петли. Провязывайте по две петли три раза.',w:'h'},
+{k:['КА','кольцо амигуруми'],t:'Кольцо амигуруми',d:'Скользящее кольцо из нити. Первый круг вяжут в него, потом кольцо затягивают за хвостик, и в центре не остаётся дырочки.',w:'h'},
+{k:['ПР','приб.'],t:'Прибавка',d:'Два столбика в одну петлю основания. Петель в ряду становится на одну больше.',w:'h'},
+{k:['УБ','уб.'],t:'Убавка',d:'Два столбика провязывают вместе: вытяните нить из первой петли, затем из второй, и провяжите все петли на крючке за один приём.',w:'h'},
+{k:['ПП','ВПП','п. подъёма','петли подъёма','петля подъёма'],t:'Петля подъёма',d:'Воздушные петли в начале ряда. Они поднимают край на высоту столбиков: одна для столбика без накида, две для полустолбика, три для столбика с накидом.',w:'h',l:[0,3]},
+{k:['РЛС','ЛРССН','рельефный лицевой'],t:'Рельефный лицевой столбик',d:'Крючок вводят не в верх петли, а вокруг ножки столбика предыдущего ряда, спереди. Ножка выступает на лицевую сторону.',w:'h',l:[0,2]},
+{k:['ИРССН','рельефный изнаночный'],t:'Рельефный изнаночный столбик',d:'Крючок обводят вокруг ножки столбика предыдущего ряда сзади. Ножка уходит на изнанку.',w:'h'},
+{k:['ЗСП','ЗПП','за заднюю стенку','за заднюю полупетлю'],t:'За заднюю стенку петли',d:'Крючок вводят только под дальнюю от вас половинку петли. Ближняя остаётся свободной и даёт рубчик.',w:'h'},
+{k:['ПСП','за переднюю стенку','за переднюю полупетлю'],t:'За переднюю стенку петли',d:'Крючок вводят только под ближнюю к вам половинку петли.',w:'h'},
+{k:['пико'],t:'Пико',d:'Три воздушные петли и соединительный столбик в первую из них. Получается маленький зубчик по краю.',w:'h'},
+{k:['пышный столбик','шишечка'],t:'Пышный столбик',d:'Несколько незаконченных столбиков с накидом в одну петлю. В конце все петли на крючке провязывают за один приём.',w:'h'},
+{k:['ch'],t:'Chain: воздушная петля',d:'То же, что ВП. Запись ch 3 значит три воздушные петли.',w:'h',l:[0,0]},
+{k:['sl st','slst','ss'],t:'Slip stitch: соединительный столбик',d:'То же, что СС: нить протягивают сразу через петлю основания и петлю на крючке.',w:'h'},
+{k:['sc'],t:'Single crochet: столбик без накида',d:'Американский термин, то же, что СБН. В британских схемах слова sc нет. Если оно встречается, схема американская.',w:'h'},
+{k:['hdc'],t:'Half double crochet: полустолбик с накидом',d:'Американский термин, то же, что ПССН. В британских схемах это htr.',w:'h'},
+{k:['dc'],t:'Double crochet: столбик с накидом',d:'В американских схемах это столбик с накидом (ССН). В британских dc означает столбик без накида. Проверьте, чья схема.',w:'h',l:[0,1]},
+{k:['tr'],t:'Treble: столбик с двумя накидами',d:'В американских схемах это столбик с двумя накидами. В британских tr означает столбик с одним накидом.',w:'h'},
+{k:['dtr'],t:'Double treble',d:'В американских схемах столбик с тремя накидами, в британских с двумя.',w:'h'},
+{k:['htr'],t:'Half treble: полустолбик с накидом',d:'Британский термин. В американских схемах это hdc.',w:'h'},
+{k:['sc2tog'],t:'Два столбика без накида вместе',d:'Убавка: вытяните нить из первой петли, затем из второй, и провяжите три петли на крючке за один приём.',w:'h'},
+{k:['dc2tog'],t:'Два столбика с накидом вместе',d:'Убавка: два столбика с накидом провяжите не до конца, оставляя последнюю петлю каждого на крючке, и закончите их одним приёмом.',w:'h'},
+{k:['MR','magic ring','magic circle'],t:'Magic ring: кольцо амигуруми',d:'Скользящее кольцо, которое затягивают после первого круга.',w:'h'},
+{k:['BLO'],t:'Back loop only: за заднюю стенку',d:'Крючок вводят только под дальнюю половинку петли.',w:'h'},
+{k:['FLO'],t:'Front loop only: за переднюю стенку',d:'Крючок вводят только под ближнюю половинку петли.',w:'h'},
+{k:['FPdc'],t:'Front post dc: рельефный лицевой столбик',d:'Столбик с накидом вокруг ножки столбика предыдущего ряда, спереди.',w:'h',l:[0,2]},
+{k:['BPdc'],t:'Back post dc: рельефный изнаночный столбик',d:'Столбик с накидом вокруг ножки столбика предыдущего ряда, сзади.',w:'h'},
+{k:['sk','skip','miss'],t:'Skip: пропустить',d:'Пропустите петлю основания и вяжите в следующую. В британских схемах пишут miss.',w:'h'},
+{k:['ch-sp','sp'],t:'Space: арка',d:'Промежуток под цепочкой из воздушных петель. Крючок вводят под цепочку, а не в петлю.',w:'h'},
+{k:['tch','t-ch'],t:'Turning chain: петли подъёма',d:'Воздушные петли в начале ряда, которые поднимают край на высоту столбиков.',w:'h',l:[0,3]},
+{k:['FO','fasten off'],t:'Fasten off: закрепить нить',d:'Обрежьте нить, оставив хвостик, и протяните его через последнюю петлю.',w:'b'},
+// Спицы
+{k:['лиц.','ЛП','лиц. п.','лицевая'],t:'Лицевая петля',d:'Нить за работой. Введите правую спицу в петлю слева направо, захватите нить и вытяните новую петлю на себя.',w:'n',l:[1,1]},
+{k:['изн.','ИП','изн. п.','изнаночная'],t:'Изнаночная петля',d:'Нить перед работой. Введите правую спицу в петлю справа налево, захватите нить и вытяните новую петлю от себя.',w:'n',l:[1,2]},
+{k:['накид'],t:'Накид',d:'Набросьте рабочую нить на правую спицу движением на себя. В следующем ряду накид провязывают как петлю: получается дырочка и новая петля.',w:'b'},
+{k:['кром.','КП','кром. п.','кромочная'],t:'Кромочная петля',d:'Первая и последняя петли ряда. Обычно первую снимают не провязывая, а последнюю вяжут изнаночной. Край получается ровным.',w:'n'},
+{k:['2 вм. лиц.','2ВЛ','2 п. вм. лиц.','2 вместе лиц.'],t:'Две петли вместе лицевой',d:'Введите правую спицу сразу в две петли слева направо и провяжите их одной лицевой. Убавка с наклоном вправо.',w:'n',tech:'k2tog'},
+{k:['2 вм. изн.','2ВИ','2 п. вм. изн.'],t:'Две петли вместе изнаночной',d:'Введите правую спицу сразу в две петли справа налево и провяжите их одной изнаночной.',w:'n'},
+{k:['протяжка'],t:'Протяжка',d:'У слова два значения. Убавка: снимите петлю как лицевую, провяжите следующую и протяните её через снятую, наклон влево. Нить между петлями: из неё делают прибавку, провязывая скрещённой.',w:'n'},
+{k:['сн. п.','снять петлю','снятая петля'],t:'Снять петлю',d:'Перенесите петлю на правую спицу не провязывая. Если не сказано иначе, спицу вводят как при изнаночной, нить за работой.',w:'n'},
+{k:['наб.','набрать'],t:'Набор петель',d:'Первый ряд петель на спице. С него начинается любое полотно.',w:'n',l:[1,0]},
+{k:['закрыть петли','закр.'],t:'Закрытие петель',d:'Провяжите две петли и накиньте первую на вторую. Провяжите ещё одну и повторите. Край закрывают свободно, чтобы он не стягивал.',w:'n',l:[1,3]},
+{k:['лицевая гладь','лиц. гладь'],t:'Лицевая гладь',d:'В поворотных рядах лицевые ряды вяжут лицевыми, изнаночные изнаночными. По кругу все петли лицевые.',w:'n'},
+{k:['платочная вязка','платочная'],t:'Платочная вязка',d:'В поворотных рядах все ряды лицевыми. По кругу чередуют круг лицевых и круг изнаночных.',w:'n'},
+{k:['укороченные ряды','укор. ряды'],t:'Укороченные ряды',d:'Ряд вяжут не до конца и поворачивают работу. Так делают росток, пятку носка и скос плеча.',w:'n',tech:'ds'},
+{k:['скрещённая','скрещ.'],t:'Скрещённая петля',d:'Петлю провязывают за заднюю стенку, и она перекручивается у основания.',w:'n'},
+{k:['k','knit'],t:'Knit: лицевая петля',d:'Запись k2 значит две лицевые петли.',w:'n',l:[1,1]},
+{k:['p','purl'],t:'Purl: изнаночная петля',d:'Запись p2 значит две изнаночные петли.',w:'n',l:[1,2]},
+{k:['k2tog'],t:'Knit 2 together: две вместе лицевой',d:'Убавка с наклоном вправо: правую спицу вводят сразу в две петли.',w:'n',tech:'k2tog'},
+{k:['ssk'],t:'Slip, slip, knit',d:'Снимите две петли по очереди как лицевые, верните на левую спицу и провяжите вместе за задние стенки. Убавка с наклоном влево.',w:'n'},
+{k:['p2tog'],t:'Purl 2 together: две вместе изнаночной',d:'Правую спицу вводят сразу в две петли справа налево.',w:'n'},
+{k:['kfb'],t:'Knit front and back: из одной петли две',d:'Провяжите петлю лицевой за переднюю стенку, не снимая с левой спицы, затем её же за заднюю.',w:'n',tech:'kfb'},
+{k:['M1','M1L','M1R'],t:'Make one: прибавка из протяжки',d:'Поднимите на левую спицу нить между петлями и провяжите её скрещённой, чтобы не было дырочки. L и R показывают наклон влево и вправо.',w:'n'},
+{k:['sl','sl1'],t:'Slip: снять петлю',d:'Перенесите петлю на правую спицу не провязывая.',w:'n'},
+{k:['skp','psso'],t:'Slip, knit, pass over',d:'Снимите петлю как лицевую, провяжите следующую лицевой и накиньте снятую на провязанную. Убавка с наклоном влево.',w:'n'},
+{k:['cdd','s2kp'],t:'Центральная двойная убавка',d:'Снимите две петли вместе как лицевые, провяжите одну лицевую и протяните через неё обе снятые. Из трёх петель остаётся одна, средняя лежит сверху.',w:'n'},
+{k:['CO','cast on'],t:'Cast on: набрать петли',d:'Запись CO 80 значит набрать 80 петель.',w:'n',l:[1,0]},
+{k:['BO','bind off','cast off'],t:'Bind off: закрыть петли',d:'Закрыть петли в конце работы. В британских схемах пишут cast off.',w:'n',l:[1,3]},
+{k:['St st','stockinette'],t:'Stockinette: лицевая гладь',d:'Лицевые ряды лицевыми, изнаночные изнаночными. По кругу все лицевые.',w:'n'},
+{k:['g st','garter'],t:'Garter stitch: платочная вязка',d:'В поворотных рядах все ряды лицевыми.',w:'n'},
+{k:['tbl'],t:'Through back loop: за заднюю стенку',d:'Петлю провязывают за заднюю стенку, она получается скрещённой.',w:'n'},
+{k:['pu','pick up'],t:'Pick up: поднять петли',d:'Вытянуть новые петли по краю полотна, например для планки или рукава.',w:'n',tech:'pick'},
+{k:['w&t','DS','GSR'],t:'Укороченные ряды',d:'w&t — поворот с обвитой петлей. DS — двойная петля в немецких укороченных рядах (GSR).',w:'n',tech:'ds'},
+{k:['BOR'],t:'Beginning of round: начало круга',d:'Место, где стоит маркер начала круга.',w:'n'},
+{k:['dpn','dpns'],t:'Чулочные спицы',d:'Double pointed needles: набор из четырёх или пяти коротких спиц для вязания по кругу.',w:'n'},
+{k:['wyif'],t:'With yarn in front',d:'Нить перед работой, на вашей стороне.',w:'n'},
+{k:['wyib'],t:'With yarn in back',d:'Нить за работой.',w:'n'},
+{k:['kwise'],t:'Knitwise',d:'Как лицевую: спицу вводят в петлю слева направо.',w:'n'},
+{k:['pwise'],t:'Purlwise',d:'Как изнаночную: спицу вводят в петлю справа налево.',w:'n'},
+{k:['MC'],t:'Main color: основной цвет',d:'В схемах на спицах MC — основной цвет пряжи. В схемах крючком MC бывает magic circle, кольцо амигуруми.',w:'n'},
+{k:['CC'],t:'Contrast color: контрастный цвет',d:'Второй цвет пряжи.',w:'n'},
+// Общие
+{k:['раппорт'],t:'Раппорт',d:'Повторяющаяся часть узора. В описании её ставят между звёздочками *…* или в скобки и пишут, сколько раз повторить.',w:'b'},
+{k:['маркер','PM','SM'],t:'Маркер',d:'Колечко или петелька из нити. Отмечает начало круга или место прибавок. PM — place marker, поставить маркер. SM — slip marker, переснять маркер на правую спицу.',w:'b'},
+{k:['yo','yoh'],t:'Yarn over: накид',d:'Накиньте нить на крючок или спицу.',w:'b'},
+{k:['st','sts'],t:'Stitch: петля',d:'st — одна петля, sts — петли. Запись 24 sts значит 24 петли.',w:'b'},
+{k:['rnd','rnds','round'],t:'Round: круговой ряд',d:'Ряд, который вяжут по кругу, не поворачивая работу.',w:'b'},
+{k:['rep','repeat'],t:'Repeat: повторить',d:'Повторить то, что стоит между звёздочками или в скобках.',w:'b'},
+{k:['inc'],t:'Increase: прибавка',d:'Прибавить петлю. Каким способом, обычно сказано в начале схемы.',w:'b'},
+{k:['dec'],t:'Decrease: убавка',d:'Убавить петлю. Каким способом, обычно сказано в начале схемы.',w:'b'},
+{k:['RS'],t:'Right side: лицевая сторона',d:'Сторона изделия, которая будет снаружи.',w:'b'},
+{k:['WS'],t:'Wrong side: изнаночная сторона',d:'Сторона изделия, которая будет внутри.',w:'b'},
+{k:['tog'],t:'Together: вместе',d:'Провязать несколько петель вместе.',w:'b'},
+{k:['beg'],t:'Beginning: начало',d:'Начало ряда или работы.',w:'b'},
+{k:['rem'],t:'Remaining: оставшиеся',d:'Петли, которые остались на спице или в ряду.',w:'b'},
+{k:['cont'],t:'Continue: продолжать',d:'Продолжайте вязать тем же способом.',w:'b'},
+{k:['foll'],t:'Following: следующий',d:'Следующий ряд или следующие ряды.',w:'b'},
+{k:['alt'],t:'Alternate: через один',d:'Например, every alt row — в каждом втором ряду.',w:'b'},
+{k:['gauge','tension'],t:'Gauge: плотность вязания',d:'Сколько петель и рядов помещается в 10 см. В британских схемах пишут tension.',w:'b'}
+]
+const usUk=[['sc','dc','столбик без накида'],['hdc','htr','полустолбик с накидом'],['dc','tr','столбик с накидом'],['tr','dtr','столбик с двумя накидами'],['sl st','sl st, ss','соединительный столбик'],['skip','miss','пропустить петлю'],['gauge','tension','плотность']]
+const needleSizes=[['0','2'],['1','2,25'],['1½','2,5'],['2','2,75'],['2½','3'],['3','3,25'],['4','3,5'],['5','3,75'],['6','4'],['7','4,5'],['8','5'],['9','5,5'],['10','6'],['10½','6,5'],['11','8'],['13','9'],['15','10']]
+const hookSizes=[['B/1','2,25'],['C/2','2,75'],['D/3','3,25'],['E/4','3,5'],['F/5','3,75'],['G/6','4'],['7','4,5'],['H/8','5'],['I/9','5,5'],['J/10','6'],['K/10½','6,5'],['L/11','8'],['M/13','9'],['N/15','10']]
+const letterSet='A-Za-zА-Яа-яЁё'
+const dictWho={h:'Крючок',n:'Спицы',b:'Крючок и спицы'}
+const dictFits=(e,tool)=>e.w==='b'||!tool||e.w===(tool==='hook'?'h':'n')
+// Finds abbreviations in a text and makes each one a button with its explanation.
+// own holds the pattern's own list; it wins over the built-in dictionary.
+let termCache={}
+function termIndex(tool,own){
+let sign=tool+'|'+own.map(x=>x[0]).join('\u0001')
+if(termCache.sign===sign)return termCache
+let map=new Map()
+own.forEach(([k],i)=>{if(k.length>1&&!map.has(k.toLowerCase()))map.set(k.toLowerCase(),'mineAbbr('+i+')')})
+dict.forEach((e,i)=>{if(dictFits(e,tool))e.k.forEach(k=>{if(k.length>1&&!map.has(k.toLowerCase()))map.set(k.toLowerCase(),'dictShow('+i+')')})})
+let keys=[...map.keys()].sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/ /g,'\\s+'))
+let re=null
+try{re=new RegExp('(^|[^'+letterSet+'])('+keys.join('|')+')(?!['+letterSet+'])','gi')}catch{}
+return termCache={sign,map,re}
+}
+function linkTerms(text,tool='',own=[]){
+text=String(text??'')
+let {map,re}=termIndex(tool,own)
+if(!re)return esc(text)
+let out='',last=0,m
+re.lastIndex=0
+while((m=re.exec(text))){
+let start=m.index+m[1].length,action=map.get(m[2].toLowerCase().replace(/\s+/g,' '))
+if(!action)continue
+out+=esc(text.slice(last,start))+`<button class="term" onclick="${action}">${esc(m[2])}</button>`
+last=start+m[2].length
+}
+return (out+esc(text.slice(last))).replaceAll('\n','<br>')
+}
+function dictBody(e){
+return `<div class="chips">${e.k.map(k=>`<span>${esc(k)}</span>`).join('')}</div><p>${e.d}</p><p class="small">${dictWho[e.w]}</p>`
+}
+function dictShow(i){
+let e=dict[i]
+popup(e.t,dictBody(e)+(e.tech?btn(icon('book',19)+'Показать на картинке',`swTech('${e.tech}')`,'outline wide'):'')+(e.l?btn(icon('play',17)+'Смотреть урок с анимацией','dictLesson('+i+')','outline wide'):''))
+}
+// Opens a built-in animated lesson and remembers to offer the way back.
+let fromMine=false
+function dictLesson(i){
+let [m,l]=dict[i].l
+fromMine=fromMine||mode===MINE
+// Knitting lessons are the same in every knitting mode, the sweater included.
+if(m?!(mode>0&&mode<MINE):mode!==0)changeMode(m?previousKnit:0)
+learn(l)
+}
+function mineReturn(){return fromMine&&mode!==MINE?btn(icon('back',17)+'Вернуться к моей схеме','mineBackHere()','link'):''}
+function mineBackHere(){fromMine=false;changeMode(MINE);go(mineItem()?2:0)}
+
+// ---------- Экран «Словарь» ----------
+function dictPage(){
+main.innerHTML=`<div class="title"><h1>Словарь и пересчёт</h1></div>
+<div class="cols dictCols"><section class="card stack">
+${heading('book','Сокращения')}
+<div class="search">${icon('search',20)}<input id="dq" aria-label="Найти сокращение" maxlength="30" value="${esc(s.dq||'')}" placeholder="Например: sc, ССН, k2tog" autocomplete="off" autocapitalize="off" oninput="dictFind(this.value)"></div>
+<div class="tabs dictTabs">${['Все','Крючок','Спицы'].map((t,i)=>btn(t,'dictTool('+i+')',(s.dw|0)===i?'on':'','aria-pressed="'+((s.dw|0)===i)+'"')).join('')}</div>
+<div id="dictList" aria-live="polite"></div></section>
+<aside class="stack"><section class="card stack mint conv">
+${heading('calc','Пересчёт под свою плотность')}
+<p class="small">Плотность у вас не такая, как в схеме? Впишите обе, и число петель или рядов пересчитается.</p>
+<div class="grid">${input('ca','В схеме, в 10 см','22')}${input('cb','У меня, в 10 см','19')}</div>
+${input('cn','Число из схемы','88')}
+<details><summary>${icon('rows',20)}&#8203;Узор с раппортом${icon('down',19)}</summary><div class="grid">${input('cm','Кратно','8')}${input('ck','Плюс петель','2')}</div><p class="small">Если узор требует числа петель, кратного раппорту, результат подгонится под него.</p></details>
+<div id="conv" aria-live="polite"></div></section>
+<details class="card compact"><summary>${icon('book',25)}Крючок: американские и британские термины${icon('down',19)}</summary><div class="stack"><p class="small">Одни и те же слова значат разное. Если в схеме есть sc, она американская.</p>
+<table class="miniTable"><tr><th>США</th><th>Британия</th><th>По-русски</th></tr>${usUk.map(r=>`<tr><td><b>${r[0]}</b></td><td><b>${r[1]}</b></td><td>${r[2]}</td></tr>`).join('')}</table></div></details>
+<details class="card compact"><summary>${icon('needles',25)}Размеры спиц${icon('down',19)}</summary><div class="stack">${sizeTable(needleSizes)}<p class="small">Толще 10 мм номера у разных фирм расходятся. Смотрите миллиметры на упаковке.</p></div></details>
+<details class="card compact"><summary>${icon('hook',25)}Размеры крючков${icon('down',19)}</summary><div class="stack">${sizeTable(hookSizes)}<p class="small">Толще 10 мм буквы у разных фирм расходятся. Смотрите миллиметры на упаковке.</p></div></details>
+</aside></div>`
+dictList();convert()
+}
+function sizeTable(rows){
+let half=Math.ceil(rows.length/2)
+return `<div class="sizes">${[rows.slice(0,half),rows.slice(half)].map(part=>`<table class="miniTable"><tr><th>США</th><th>мм</th></tr>${part.map(r=>`<tr><td>${r[0]}</td><td><b>${r[1]}</b></td></tr>`).join('')}</table>`).join('')}</div>`
+}
+function dictFind(q){s.dq=q;save();dictList()}
+function dictTool(i){s.dw=i;save();dictPage()}
+function dictList(){
+let q=(s.dq||'').trim().toLowerCase(),tool=['','hook','needles'][s.dw|0]
+let found=dict.map((e,i)=>[e,i]).filter(([e])=>(!tool||e.w==='b'||e.w===(tool==='hook'?'h':'n'))&&(!q||e.k.some(k=>k.toLowerCase().includes(q))||e.t.toLowerCase().includes(q)))
+// Exact and prefix matches go first.
+if(q)found.sort((a,b)=>rank(a[0],q)-rank(b[0],q))
+$('#dictList').innerHTML=found.length?`<p class="small">${q?'Найдено: '+found.length:'Всего: '+found.length+'. Нажмите на строку, чтобы прочитать объяснение.'}</p>`+found.map(([e,i],n)=>`<details class="word"${q&&n<2&&found.length<=4?' open':''}><summary><b>${e.k.slice(0,2).map(esc).join(' · ')}</b><span>${e.t}</span>${icon('down',18)}</summary><p>${e.d}</p><div class="row">${e.w==='b'?'':`<span class="small">${dictWho[e.w]}</span>`}${e.l||e.tech?btn(icon(e.l?'play':'book',16)+(e.l?'Урок':'Картинка'),e.l?'dictLesson('+i+')':`swTech('${e.tech}')`,'link'):''}</div></details>`).join(''):'<p class="small">Такого сокращения в словаре нет. Посмотрите список сокращений в самой схеме: авторы часто придумывают свои.</p>'
+}
+function rank(e,q){let keys=e.k.map(k=>k.toLowerCase());return keys.includes(q)?0:keys.some(k=>k.startsWith(q))?1:2}
+function convert(){
+let a=num('ca'),b=num('cb'),n=num('cn'),m=Math.round(num('cm')),k=Math.round(num('ck')),box=$('#conv')
+if(!box)return
+if(['ca','cb','cn','cm','ck'].some(f=>s[f]&&!num(f)&&s[f]!=='0'))return box.innerHTML='<p class="warn">Введите числа больше нуля.</p>'
+if(!a||!b||!n)return box.innerHTML='<p class="small">Впишите обе плотности и число из схемы.</p>'
+let raw=n*b/a,res=Math.max(1,Math.round(raw)),how=`${fmt(n)} × ${fmt(b)} ÷ ${fmt(a)} = ${fmt(+raw.toFixed(1))}`
+if(m>1){res=Math.max(m+k,m*Math.round((raw-k)/m)+k);how+=` → ближайшее число вида ${m} × n${k?' + '+k:''}`}
+box.innerHTML=`<div class="metric">${icon('stitches')}Вам нужно<strong>${fmt(res)}</strong></div><p class="small">${how}</p><p class="small">По схеме это ${fmt(+(n*10/a).toFixed(1))} см. У вас выйдет ${fmt(+(res*10/b).toFixed(1))} см.</p>`
+}
+
+// Мои схемы: чужая схема превращается в пошаговый проект.
+// Схемы, прогресс и ключ нейросети хранятся только в этом браузере.
+let mine={cur:'',list:[]}
+try{let saved=JSON.parse(localStorage.getItem('petelka.mine'));if(saved&&Array.isArray(saved.list))mine=saved}catch{}
+let draft=null,aborter=null
+const up={tab:0,imgs:[],pdfText:'',text:'',code:'',size:'',busy:false,loading:false,err:'',raw:'',note:''}
+const unitForms={rep:['повтор','повтора','повторов'],row:['ряд','ряда','рядов'],round:['круг','круга','кругов'],st:['петля','петли','петель'],time:['раз','раза','раз']}
+function mineKeep(){try{localStorage.setItem('petelka.mine',JSON.stringify(mine));return true}catch{return false}}
+const mineItem=()=>mine.list.find(x=>x.id===mine.cur)
+const mineTool=()=>mode===MINE?mineItem()?.p.tool||'':''
+const stepTotal=p=>p.stages.reduce((a,g)=>a+g.steps.length,0)
+function mineProgress(x){
+let before=x.p.stages.slice(0,x.st.stage|0).reduce((a,g)=>a+g.steps.length,0),total=stepTotal(x.p)
+return {done:x.st.finished?total:Math.min(total,before+(x.st.step|0)),total}
+}
+
+// ---------- Формат схемы ----------
+const cut=(x,n)=>typeof x==='string'||typeof x==='number'?String(x).replace(/\s+/g,' ').trim().slice(0,n):''
+const cutLong=(x,n)=>typeof x==='string'||typeof x==='number'?String(x).replace(/\r/g,'').replace(/[ \t]+/g,' ').replace(/\n{3,}/g,'\n\n').trim().slice(0,n):''
+function normUnit(u){
+u=String(u??'').toLowerCase()
+return /^(row|ряд)/.test(u)?'row':/^(round|rnd|круг)/.test(u)?'round':/^(st|пет)/.test(u)?'st':/^(time|раз)/.test(u)?'time':'rep'
+}
+function normStep(x,i){
+if(typeof x==='string')x={big:x}
+if(!x||typeof x!=='object'||Array.isArray(x))return null
+let big=cut(x.big??x.text??x.instruction??x.do,400),d=cutLong(x.d??x.explain??x.description??x.how,1500)
+if(!big&&d){big=cut(d,400);d=''}
+if(!big)return null
+let step={t:cut(x.t??x.title??x.name,80)||'Шаг '+(i+1),big}
+if(d)step.d=d
+let c=x.count,wide=c&&typeof c==='object',n=Math.round(Number(wide?c.n??c.total:c))
+if(n>1&&n<=2000)step.count={n,unit:normUnit(wide?c.unit:x.unit)}
+else if(x.tally)step.tally=normUnit(x.tally===true?x.unit:x.tally)==='round'?'round':'row'
+let tip=Array.isArray(x.tip)?x.tip.map(v=>cut(v,400)).filter(Boolean):[cut(x.tip,400)].filter(Boolean)
+if(tip.length)step.tip=tip.length>1?[cut(tip[0],60),tip.slice(1).join(' ').slice(0,400)]:['Совет',tip[0]]
+for(const [k,len] of [['check',200],['warn',300]]){let v=cut(x[k],len);if(v)step[k]=v}
+return step
+}
+const textList=(x,len,max)=>(Array.isArray(x)?x:typeof x==='string'?x.split('\n'):[]).map(v=>cut(typeof v==='object'&&v?v.text??v.t:v,len)).filter(Boolean).slice(0,max)
+function guessTool(p){
+let all=JSON.stringify(p).toLowerCase(),hits=re=>(all.match(re)||[]).length
+return hits(/спиц|лиц\.|изн\.|лицев|изнаноч|k2tog|purl|knit|накид/g)>hits(/крюч|сбн|ссн|столбик|воздушн|crochet|амигуруми/g)?'needles':'hook'
+}
+// Accepts a pattern from a link, a file or a neural network and returns a clean copy.
+function normPattern(raw){
+if(typeof raw==='string'){try{raw=JSON.parse(raw)}catch{return {error:'Это не похоже на код схемы.'}}}
+if(raw&&typeof raw.pattern==='object'&&raw.pattern)raw=raw.pattern
+if(!raw||typeof raw!=='object'||Array.isArray(raw))return {error:'Это не похоже на код схемы.'}
+let groups=Array.isArray(raw.stages)?raw.stages:Array.isArray(raw.steps)?[{name:'Вязание',steps:raw.steps}]:[]
+let stages=groups.slice(0,60).map((g,i)=>{
+if(Array.isArray(g))g={steps:g}
+let steps=(Array.isArray(g?.steps)?g.steps:[]).slice(0,400).map(normStep).filter(Boolean)
+return {name:cut(g?.name??g?.title,60)||'Часть '+(i+1),steps}
+}).filter(g=>g.steps.length)
+if(!stages.length)return {error:'В схеме не нашлось ни одного шага.'}
+let p={v:1,title:cut(raw.title??raw.name,90)||'Схема без названия',tool:/need|knit|спиц/i.test(raw.tool)?'needles':/hook|croch|крюч/i.test(raw.tool)?'hook':'',stages}
+for(const [k,len] of [['summary',300],['size',120],['gauge',160],['source',120]]){let v=cut(raw[k],len);if(v)p[k]=v}
+let goods=(Array.isArray(raw.materials)?raw.materials:[]).map(m=>typeof m==='object'&&m?{t:cut(m.t??m.name,80),d:cut(m.d??m.note,200)}:{t:cut(m,120),d:''}).filter(m=>m.t).slice(0,30)
+if(goods.length)p.materials=goods
+let pairs=Array.isArray(raw.abbr)?raw.abbr:raw.abbr&&typeof raw.abbr==='object'?Object.entries(raw.abbr):[]
+pairs=pairs.map(a=>Array.isArray(a)?[cut(a[0],24),cut(a[1],240)]:a&&typeof a==='object'?[cut(a.k??a.short,24),cut(a.v??a.full,240)]:['','']).filter(a=>a[0]&&a[1]).slice(0,80)
+if(pairs.length)p.abbr=pairs
+for(const k of ['notes','doubts']){let list=textList(raw[k],500,30);if(list.length)p[k]=list}
+if(!p.tool)p.tool=guessTool(p)
+return {p,total:stepTotal(p)}
+}
+
+// ---------- Код и ссылка ----------
+function b64u(bytes){
+let text=''
+for(let i=0;i<bytes.length;i+=8192)text+=String.fromCharCode(...bytes.subarray(i,i+8192))
+return btoa(text).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'')
+}
+function unb64u(text){
+text=text.replaceAll('-','+').replaceAll('_','/')
+let bin=atob(text+'==='.slice((text.length+3)%4)),out=new Uint8Array(bin.length)
+for(let i=0;i<bin.length;i++)out[i]=bin.charCodeAt(i)
+return out
+}
+const squeeze=(bytes,Stream)=>new Response(new Blob([bytes]).stream().pipeThrough(new Stream('deflate-raw'))).arrayBuffer()
+async function packPattern(p){
+let bytes=new TextEncoder().encode(JSON.stringify(p))
+if('CompressionStream' in window)try{return 'z.'+b64u(new Uint8Array(await squeeze(bytes,CompressionStream)))}catch{}
+return 'j.'+b64u(bytes)
+}
+async function unpackPattern(code){
+code=String(code).trim()
+let m=code.match(/[#&?]add=([^&\s]+)/)
+if(m)code=decodeURIComponent(m[1])
+if(code.startsWith('{'))return code
+let kind=code.slice(0,2),bytes=unb64u(code.slice(2))
+if(kind==='j.')return new TextDecoder().decode(bytes)
+if(kind!=='z.')throw 'bad'
+if(!('DecompressionStream' in window))throw 'old'
+return new TextDecoder().decode(await squeeze(bytes,DecompressionStream))
+}
+async function mineCodeIn(code){
+up.err=up.raw=''
+let json
+try{json=await unpackPattern(code)}catch(e){up.err=e==='old'?'Этот браузер не умеет распаковывать такую ссылку. Обновите браузер.':'Код не читается. Скопируйте ссылку целиком.';return false}
+let res=normPattern(json)
+if(res.error){up.err=res.error;return false}
+draft={p:res.p,total:res.total,src:[],from:'code'}
+return true
+}
+async function mineCode(){
+if(!up.code.trim()){up.err='Вставьте ссылку или код схемы.';return mineHome()}
+if(await mineCodeIn(up.code))up.code=''
+mineHome();window.scrollTo(0,0)
+}
+async function mineCodeFile(file){
+if(!file)return
+try{up.code=(await file.text()).slice(0,2e6)}catch{up.err='Не удалось прочитать файл.';return mineHome()}
+mineCode()
+}
+// A link like …/petelka/#add=… opens the pattern for review.
+async function mineHash(){
+let m=location.hash.match(/^#add=(.+)$/)
+if(!m)return
+try{history.replaceState(history.state,'',location.pathname+location.search)}catch{}
+up.tab=2
+await mineCodeIn(m[1])
+if(dialog.open)dialog.close()
+if(mode!==MINE)changeMode(MINE,true);else show(0)
+}
+window.addEventListener('hashchange',mineHash)
+setTimeout(mineHash,0)
+
+// ---------- Оригиналы: картинки лежат отдельно от текста схемы ----------
+const goodImage=src=>typeof src==='string'&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(src)
+async function origDo(rw,fn){
+try{
+let db=await new Promise((ok,no)=>{let r=indexedDB.open('petelka',1);r.onupgradeneeded=()=>r.result.createObjectStore('orig');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})
+return await new Promise((ok,no)=>{let tx=db.transaction('orig',rw),rq=fn(tx.objectStore('orig'));tx.oncomplete=()=>{db.close();ok(rq.result)};tx.onerror=tx.onabort=()=>{db.close();no(tx.error)}})
+}catch{return null}
+}
+const origPut=(id,v)=>origDo('readwrite',st=>st.put(v,id)),origGet=id=>origDo('readonly',st=>st.get(id)),origDel=id=>origDo('readwrite',st=>st.delete(id))
+function gallery(list){
+list=(list||[]).filter(goodImage)
+return list.length?`<div class="origs">${list.map((src,i)=>`<img src="${src}" alt="Страница ${i+1}" onclick="this.classList.toggle('zoomed')">`).join('')}</div><p class="small">Нажмите на картинку, чтобы увеличить.</p>`:'<p>Оригинал не сохранился на этом устройстве.</p>'
+}
+async function mineOrig(){let x=mineItem();if(x)popup('Оригинал',gallery(await origGet(x.id)))}
+function mineZoom(i){let list=draft?draft.src:up.imgs.map(x=>x.src);popup('Оригинал',gallery([list[i]]))}
+
+// ---------- Нейросеть: любой сервис с адресом в формате OpenAI ----------
+const aiPresets=[
+['Z.ai','https://api.z.ai/api/paas/v4','glm-4.6v-flash','z.ai','Бесплатная модель GLM, которая читает картинки.'],
+['OpenRouter','https://openrouter.ai/api/v1','openrouter/free','openrouter.ai','Бесплатные модели разных фирм, до 50 запросов в день.'],
+['Zhipu','https://open.bigmodel.cn/api/paas/v4','glm-4.6v-flash','open.bigmodel.cn','Китайская площадка той же GLM. Вход по номеру телефона.'],
+['Свой','','','','Любой сервис с адресом в формате OpenAI.']]
+let ai={preset:0,base:aiPresets[0][1],model:aiPresets[0][2],key:''}
+try{Object.assign(ai,JSON.parse(localStorage.getItem('petelka.ai'))||{})}catch{}
+for(const k of ['base','model','key'])if(typeof ai[k]!=='string')ai[k]=''
+if(!aiPresets[ai.preset])ai.preset=3
+function aiKeep(){try{localStorage.setItem('petelka.ai',JSON.stringify(ai))}catch{}}
+const aiReady=()=>!!(ai.key.trim()&&ai.base.trim()&&ai.model.trim())
+const AI_PROMPT=`Ты помогаешь начинающей вязальщице. На входе схема или описание вязания: текст, фото или страницы PDF, на любом языке. Преврати её в пошаговую инструкцию на русском языке. Верни только JSON, без пояснений и без markdown.
+
+Формат ответа:
+{"title":"название изделия","tool":"hook или needles","summary":"одно предложение о том, что получится","size":"готовый размер","gauge":"плотность вязания","materials":[{"t":"что нужно","d":"сколько и какое"}],"abbr":[["сокращение","расшифровка простыми словами"]],"notes":["с чего начать и общие советы"],"doubts":["что не удалось прочитать уверенно"],"stages":[{"name":"название части изделия","steps":[{"t":"Ряд 1","big":"что вязать, коротко, как в схеме","d":"объяснение для новичка: что делать и куда вводить крючок или спицу","count":6,"unit":"rep","check":"сколько петель должно получиться","tip":"совет","warn":"что здесь неясно"}]}]}
+
+Правила:
+1. Один шаг — это один ряд или круг. Одинаковые ряды подряд объедини в один шаг: "t":"Ряды 5–12" и "tally":"row", для кругов "tally":"round".
+2. Если часть ряда повторяется N раз, поставь "count":N и "unit":"rep".
+3. Числа петель и рядов переноси точно. Ничего не придумывай. Если значок, число или строка читаются неуверенно, напиши об этом в "warn" этого шага и в "doubts".
+4. Если в схеме несколько размеров, бери числа только для размера пользователя. Если размер не назван, возьми первый и напиши об этом в "doubts".
+5. Схему из значков читай по рядам снизу вверх. В поворотных рядах нечётные читаются справа налево, чётные слева направо. Круговые ряды читаются справа налево.
+6. "big" не длиннее 200 знаков, "d" из одного–трёх предложений. Иностранные термины переведи на русский.
+7. Поля, для которых нет данных, не включай.`
+function aiMessages(text,imgs,size){
+let ask='Разбери эту схему вязания.'+(size?' Мой размер: '+size+'.':'')+(text?'\n\nТекст схемы:\n'+text.slice(0,40000):'')
+return [{role:'system',content:AI_PROMPT},{role:'user',content:imgs.length?[{type:'text',text:ask},...imgs.map(url=>({type:'image_url',image_url:{url}}))]:ask}]
+}
+async function aiCall(messages,signal,extra={}){
+let base=ai.base.trim().replace(/\/+$/,'')
+if(!/^https:\/\/[^/]|^http:\/\/(localhost|127\.0\.0\.1)(:|\/|$)/.test(base))throw {kind:'setup',text:'Адрес сервиса должен начинаться с https://'}
+if(!ai.model.trim())throw {kind:'setup',text:'Впишите название модели.'}
+let res
+try{res=await fetch(base+'/chat/completions',{method:'POST',signal,headers:{'Content-Type':'application/json',Authorization:'Bearer '+(ai.key.trim()||'none')},body:JSON.stringify({model:ai.model.trim(),messages,temperature:.2,...extra})})}
+catch(e){throw {kind:signal?.aborted?'abort':'net'}}
+let body='',data=null
+try{body=await res.text();data=JSON.parse(body)}catch{}
+if(!res.ok)throw {kind:'http',status:res.status,text:cut(data?.error?.message??data?.message??data?.msg??body,300)}
+let choice=data?.choices?.[0],content=choice?.message?.content
+if(Array.isArray(content))content=content.map(x=>typeof x==='string'?x:x?.text||'').join('')
+if(typeof content!=='string'||!content.trim())throw {kind:'empty',text:cut(data?.error?.message,300)}
+return {content,cutOff:choice.finish_reason==='length'}
+}
+// Explains a failed request in plain words. Returns HTML.
+function aiWhy(e){
+let said=e.text?`<small>Ответ сервиса: ${esc(e.text)}</small>`:'',c=e.status
+if(e.kind==='setup')return esc(e.text)
+if(e.kind==='abort')return 'Разбор остановлен.'
+if(e.kind==='net')return 'Сервис не ответил. Возможные причины: нет интернета, сервис недоступен из вашей страны или не принимает запросы прямо с сайтов.'
+if(e.kind==='empty')return 'Сервис вернул пустой ответ. Попробуйте ещё раз или выберите другую модель.'+said
+if(e.kind==='json')return 'Нейросеть ответила не по формату. Попробуйте ещё раз или выберите другую модель.'
+return (c===401||c===403?(ai.key.trim()?'Сервис не принял ключ. Проверьте, что он вписан целиком и ещё действует.':'Сервис отвечает. Теперь впишите ключ.'):c===402?'Для этой модели на счету сервиса нет средств. Выберите бесплатную модель.':c===404?'Сервис не нашёл такую модель или адрес. Проверьте оба поля.':c===413?'Схема слишком большая для одного запроса. Оставьте меньше страниц.':c===429?'Лимит запросов исчерпан. Подождите и попробуйте снова.':c>=500?'Сервис сейчас не работает. Попробуйте позже.':'Сервис не принял запрос. Возможно, модель не умеет читать картинки.')+said
+}
+// Models wrap JSON in prose or code fences and sometimes stop midway.
+function mendJson(text){
+let stack=[],str=false,slash=false,safe=0,keep=null
+for(let i=0;i<text.length;i++){
+let c=text[i]
+if(str){if(slash)slash=false;else if(c==='\\')slash=true;else if(c==='"')str=false;continue}
+if(c==='"')str=true
+else if(c==='{'||c==='[')stack.push(c)
+else if(c==='}'||c===']'){
+stack.pop()
+if(!stack.length)return [text.slice(0,i+1),false]
+if(stack[stack.length-1]==='['){safe=i+1;keep=stack.slice()}
+}
+}
+return [keep?text.slice(0,safe)+keep.reverse().map(c=>c==='{'?'}':']').join(''):'',true]
+}
+function pullJson(text){
+text=text.replace(/<think>[\s\S]*?<\/think>/gi,'')
+let from=text.indexOf('{')
+if(from<0)return null
+let body=text.slice(from)
+let whole=body.slice(0,body.lastIndexOf('}')+1),[fixed,partial]=mendJson(body)
+// Tries the answer as it is, then without trailing commas, then cut back to the last whole step.
+for(const [t,cutOff] of [[whole,false],[whole.replace(/,\s*([}\]])/g,'$1'),false],[fixed,partial],[fixed.replace(/,\s*([}\]])/g,'$1'),partial]]){
+if(t)try{return {raw:JSON.parse(t),partial:cutOff}}catch{}
+}
+return null
+}
+function aiSet(k,v){ai[k]=v;if(k!=='key'&&ai.preset<3&&v.trim()!==aiPresets[ai.preset][k==='base'?1:2])ai.preset=3;aiKeep()}
+function aiPick(i){
+ai.preset=i
+if(i<3){ai.base=aiPresets[i][1];ai.model=aiPresets[i][2]}
+aiKeep();aiSetup()
+}
+function aiPeek(button){
+let field=$('#akey'),hidden=field.type==='password'
+field.type=hidden?'text':'password';button.textContent=hidden?'Скрыть':'Показать'
+}
+function aiForget(){ai.key='';aiKeep();aiSetup()}
+function aiSetup(){
+let p=aiPresets[ai.preset]
+popup('Нейросеть для разбора',`<p class="small">Петелька сама схемы не читает. Это делает нейросеть стороннего сервиса по вашему личному ключу.</p>
+<div class="tabs aiTabs">${aiPresets.map((x,i)=>btn(x[0],'aiPick('+i+')',i===ai.preset?'on':'','aria-pressed="'+(i===ai.preset)+'"')).join('')}</div>
+<p class="small">${p[4]}${p[3]?` Ключ выдают после регистрации на сайте <a href="https://${p[3]}" target="_blank" rel="noopener">${p[3]}</a>.`:''}</p>
+<div><label for="akey">Ключ</label><div class="secret"><input id="akey" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="300" value="${esc(ai.key)}" placeholder="Вставьте ключ" oninput="aiSet('key',this.value)">${btn('Показать','aiPeek(this)','link')}</div></div>
+<details${ai.preset===3?' open':''}><summary>${icon('pen',20)}&#8203;Адрес и модель${icon('down',19)}</summary><div class="stack">
+<div><label for="abase">Адрес сервиса</label><input id="abase" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="200" value="${esc(ai.base)}" placeholder="https://…/v1" oninput="aiSet('base',this.value)"></div>
+<div><label for="amodel">Модель</label><input id="amodel" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="120" value="${esc(ai.model)}" placeholder="Название модели" oninput="aiSet('model',this.value)"></div>
+<p class="small">Для фото и PDF модель должна уметь читать картинки.</p></div></details>
+<div id="aiState" aria-live="polite"></div>
+${btn(icon('check',18)+'Проверить связь','aiPing()','outline wide')}
+${next('Готово','dialog.close();render()')}
+<p class="small">Ключ хранится только в этом браузере. В код сайта он не попадает. Вместе со схемой он уходит только в выбранный сервис.${ai.key?' '+btn('Стереть ключ','aiForget()','link inline'):''}</p>`)
+}
+async function aiPing(){
+$('#aiState').innerHTML='<p class="small">Проверяю связь…</p>'
+let html='<p class="fine">'+icon('check',17)+'Всё работает: сервис ответил.</p>',stop=new AbortController,timer=setTimeout(()=>stop.abort(),30000)
+try{await aiCall([{role:'user',content:'Ответь одним словом: да'}],stop.signal,{max_tokens:16})}
+catch(e){if(e.kind!=='empty')html=`<p class="${e.kind==='http'&&(e.status===401||e.status===403)&&!ai.key.trim()?'fine':'warn'}">${e.kind==='abort'?'Сервис не ответил за полминуты.':aiWhy(e)}</p>`}
+clearTimeout(timer)
+if($('#aiState'))$('#aiState').innerHTML=html
+}
+
+// ---------- Загрузка файлов ----------
+function pushImg(src,label){if(up.imgs.length<20)up.imgs.push({src,label,on:up.imgs.filter(x=>x.on).length<8})}
+async function addImage(file){
+let pic
+try{pic=await createImageBitmap(file)}catch{
+pic=await new Promise((ok,no)=>{let img=new Image,url=URL.createObjectURL(file);img.onload=()=>{URL.revokeObjectURL(url);ok(img)};img.onerror=()=>{URL.revokeObjectURL(url);no()};img.src=url})
+}
+let k=Math.min(1,1600/Math.max(pic.width,pic.height)),c=document.createElement('canvas')
+c.width=Math.max(1,Math.round(pic.width*k));c.height=Math.max(1,Math.round(pic.height*k))
+let ctx=c.getContext('2d')
+ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(pic,0,0,c.width,c.height)
+pushImg(c.toDataURL('image/jpeg',.85),'Фото '+(up.imgs.length+1))
+}
+// The PDF reader is big, so it loads only when a PDF is chosen.
+let pdfLib=null
+async function loadPdf(){
+if(pdfLib)return pdfLib
+if(location.protocol==='file:')throw 'local'
+let lib=await import(new URL('vendor/pdfjs/pdf.min.mjs',document.baseURI).href)
+lib.GlobalWorkerOptions.workerSrc=new URL('vendor/pdfjs/pdf.worker.min.mjs',document.baseURI).href
+return pdfLib=lib
+}
+async function addPdf(file){
+let lib=await loadPdf(),root=new URL('vendor/pdfjs/',document.baseURI).href
+let doc=await lib.getDocument({data:new Uint8Array(await file.arrayBuffer()),cMapUrl:root+'cmaps/',cMapPacked:true,standardFontDataUrl:root+'standard_fonts/',wasmUrl:root+'wasm/',iccUrl:root+'iccs/'}).promise,pages=Math.min(doc.numPages,12)
+for(let n=1;n<=pages;n++){
+let page=await doc.getPage(n),found=await page.getTextContent()
+let text=found.items.map(x=>(x.str||'')+(x.hasEOL?'\n':' ')).join('').replace(/[ \t]+/g,' ').replace(/ ?\n ?/g,'\n').trim()
+if(text)up.pdfText=(up.pdfText+'\n\n[Страница '+n+']\n'+text).trim().slice(0,60000)
+let base=page.getViewport({scale:1}),view=page.getViewport({scale:Math.min(2.5,1600/Math.max(base.width,base.height))}),c=document.createElement('canvas')
+c.width=Math.ceil(view.width);c.height=Math.ceil(view.height)
+await page.render({canvasContext:c.getContext('2d'),canvas:c,viewport:view}).promise
+pushImg(c.toDataURL('image/jpeg',.85),'Стр. '+n)
+}
+if(doc.numPages>pages)up.note=`В файле ${doc.numPages} страниц, взяты первые ${pages}.`
+}
+async function mineFiles(files){
+up.err=up.raw='';up.loading=true;mineHome()
+for(const f of [...files].slice(0,12)){
+try{
+if(f.type==='application/pdf'||/\.pdf$/i.test(f.name))await addPdf(f)
+else if(f.type.startsWith('image/')||/\.(jpe?g|png|webp|heic|gif)$/i.test(f.name))await addImage(f)
+else up.err='Файл «'+esc(f.name)+'» не подходит. Нужны фото или PDF.'
+}catch(e){up.err=e==='local'?'PDF читается только на сайте. Откройте Петельку в интернете или загрузите скриншоты страниц.':'Не удалось прочитать файл «'+esc(f.name)+'».'}
+}
+up.loading=false
+if(mode===MINE&&!s.page&&!draft)mineHome()
+}
+function mineToggle(i){up.imgs[i].on=!up.imgs[i].on;mineHome()}
+function mineClear(){up.imgs=[];up.pdfText=up.note=up.err=up.raw='';if(mode===MINE&&!s.page&&!draft)mineHome()}
+function mineTab(i){up.tab=i;up.err=up.raw='';mineHome()}
+
+// ---------- Разбор ----------
+async function mineParse(kind){
+let imgs=kind==='files'?up.imgs.filter(x=>x.on).map(x=>x.src):[],text=kind==='files'?up.pdfText:up.text.trim()
+if(!imgs.length&&!text){up.err=kind==='files'?'Добавьте фото или PDF схемы.':'Вставьте текст схемы.';return mineHome()}
+up.busy=true;up.err=up.raw='';mineHome()
+aborter=new AbortController
+let timer=setTimeout(()=>aborter?.abort(),240000)
+try{
+let ask=list=>aiCall(aiMessages(text,list,up.size.trim()),aborter.signal),answer
+try{answer=await ask(imgs)}catch(e){
+// Some services take pictures as bare base64, without the data: prefix.
+if(!imgs.length||e.kind!=='http'||![400,422].includes(e.status))throw e
+answer=await ask(imgs.map(src=>src.slice(src.indexOf(',')+1)))
+}
+let {content,cutOff}=answer,got=pullJson(content),res=got&&normPattern(got.raw)
+if(!res||res.error){up.raw=content;throw {kind:'json'}}
+draft={p:res.p,total:res.total,src:imgs,from:'ai',partial:!!(got.partial||cutOff)}
+}catch(e){up.err=aiWhy(e)}
+clearTimeout(timer);up.busy=false;aborter=null
+if(mode===MINE&&!s.page){mineHome();if(draft)window.scrollTo(0,0)}
+}
+function mineStop(){aborter?.abort()}
+// Splits a plain text into rows without a neural network.
+function splitPlain(text){
+const row=/^((?:ряды?|круги?|кр\.|р\.|rows?|rnds?|rounds?|r(?=\s*\d))\s*№?\s*\d+(?:\s*[-–—и,]\s*\d+)*|\d+(?:\s*[-–—]\s*\d+)?\s*(?:-?[йяе]{1,2})?\s*(?:ряды?|круги?|р\.|кр\.))\s*[:.)–—-]?\s*(.*)$/i,item=/^(\d+)\s*[.):]\s+(.+)$/
+let stages=[],cur=null,step=null,head='',notes=[],title=''
+const open=name=>{cur={name,steps:[]};stages.push(cur)}
+for(const line of text.replace(/\r/g,'').split('\n').map(x=>x.trim())){
+if(!line){step=null;continue}
+let m=line.match(row),n=!m&&line.match(item)
+if(!title&&!m&&!n&&!stages.length&&!notes.length&&!head&&line.length<=70){title=line;continue}
+if(m||n){
+if(head||!cur){open(head||'Вязание');head=''}
+let t=m?m[1].replace(/\s+/g,' '):'Ряд '+n[1],rest=(m?m[2]:n[2])||'по описанию'
+step={t:t[0].toUpperCase()+t.slice(1),big:rest.slice(0,400)}
+if(rest.length>400)step.d=rest.slice(400)
+if(/\d\s*[-–—]\s*\d/.test(t))step.tally=/круг|rnd|round/i.test(t)?'round':'row'
+let times=rest.match(/\)\s*[*×xх]\s*(\d+)|повторит\S*\s+(\d+)\s+раз|[*×]\s*(\d+)\s*раз/i),sum=rest.match(/[\[(=]\s*(\d+)\s*(?:п\.?|пет\S*|sts?)?\s*[\])]?\s*\.?$/i)
+if(times&&!step.tally)step.count=+(times[1]||times[2]||times[3])
+if(sum)step.check='В конце должно быть: '+sum[1]
+cur.steps.push(step)
+continue
+}
+if(step){step.d=((step.d||'')+' '+line).trim();continue}
+if(head)notes.push(head)
+head=line.length<=50&&!/[.;,!?]$/.test(line)?line.replace(/:$/,''):''
+if(!head)notes.push(line)
+}
+if(head)notes.push(head)
+if(!stages.length){
+// No numbered rows: every paragraph becomes a step.
+let parts=text.replace(/\r/g,'').split(/\n\s*\n/).map(x=>x.replace(/\s+/g,' ').trim()).filter(Boolean)
+return {title,steps:parts.filter(x=>x!==title).map((x,i)=>({t:'Шаг '+(i+1),big:x.slice(0,400),d:x.slice(400)}))}
+}
+return {title,notes,stages}
+}
+function minePlain(){
+let text=up.text.trim()
+if(!text){up.err='Вставьте текст схемы.';return mineHome()}
+let res=normPattern(splitPlain(text))
+if(res.error){up.err='Не получилось найти ряды. Проверьте, что каждый ряд начинается с новой строки.';return mineHome()}
+up.err=up.raw=''
+draft={p:res.p,total:res.total,src:[],from:'plain'}
+mineHome();window.scrollTo(0,0)
+}
+
+// ---------- Экран «Схемы» ----------
+function mineCard(){
+let n=mine.list.length
+return btn(`<span class="sampleArt art mineArt">${icon('upload',28)}</span><span><b>Мои схемы</b><small>${n?n+' '+plural(n,['схема','схемы','схем'])+'. ':''}Загрузите свою схему и вяжите её по шагам</small></span>`,'changeMode(MINE,true)','project mine')
+}
+function mineRow(x){
+let {done,total}=mineProgress(x)
+return btn(`<span class="toolMark">${icon(x.p.tool==='needles'?'needles':'hook',22)}</span><span class="grow"><b>${esc(x.p.title)}</b><small>${done?`Пройдено ${done} из ${total} ${plural(total,['шага','шагов','шагов'])}`:total+' '+plural(total,['шаг','шага','шагов'])+', ещё не начата'}</small><progress value="${done}" max="${total}"></progress></span>${icon('go',20)}`,`mineOpen('${x.id}')`,'card mineItem'+(x.id===mine.cur?' on':''))
+}
+function mineOpen(id){
+mine.cur=id;mineKeep()
+let x=mineItem()
+go(x&&mineProgress(x).done?2:1)
+}
+const sizeField=()=>`<div><label for="msize">Мой размер, если в схеме их несколько</label><input id="msize" maxlength="40" value="${esc(up.size)}" placeholder="Например: M или обхват груди 92" oninput="up.size=this.value"></div>`
+const needAi=text=>`<div class="tip check">${icon('sparkle',25)}<div><b>Нужна нейросеть</b>${text} Ключ бесплатного сервиса вписывают один раз.<div class="row">${btn('Подключить','aiSetup()','outline')}</div></div></div>`
+function paneFiles(){
+return `<p class="small">Фото, скриншоты или PDF схемы. За один раз до 8 страниц.</p>
+<label class="drop">${icon('image',26)}<b>Выбрать файлы</b><span>фото, скриншот или PDF</span><input type="file" aria-label="Выбрать файлы схемы" accept="image/*,application/pdf,.pdf" multiple onchange="mineFiles(this.files);this.value=''"></label>
+${up.loading?'<p class="small">Читаю файлы…</p>':''}
+${up.imgs.length?`<div class="thumbs">${up.imgs.map((x,i)=>`<div class="thumb${x.on?'':' off'}">${btn(`<img src="${x.src}" alt="">`,'mineZoom('+i+')','','aria-label="Увеличить: '+esc(x.label)+'"')}${btn(icon(x.on?'check':'close',14)+esc(x.label),'mineToggle('+i+')','pick','aria-pressed="'+x.on+'"')}</div>`).join('')}</div><div class="between"><span class="small">В разбор пойдёт: ${up.imgs.filter(x=>x.on).length}${up.pdfText?' и текст из PDF':''}</span>${btn('Убрать все','mineClear()','link')}</div>`:''}
+${up.note?`<p class="small">${esc(up.note)}</p>`:''}
+${sizeField()}
+${aiReady()?next(icon('sparkle',19)+'Разобрать нейросетью',"mineParse('files')"):needAi('Она прочитает фото или PDF и объяснит каждый шаг.')}`
+}
+function paneText(){
+return `<textarea id="mtext" rows="8" aria-label="Текст схемы" placeholder="Вставьте описание: ряды, круги, сокращения" oninput="up.text=this.value">${esc(up.text)}</textarea>
+${aiReady()?sizeField()+next(icon('sparkle',19)+'Разобрать нейросетью',"mineParse('text')"):''}
+${btn(icon('rows',18)+'Разложить по рядам без нейросети','minePlain()',aiReady()?'outline wide':'primary')}
+${aiReady()?'':`<p class="small">Без нейросети получатся шаги со счётчиками и расшифровкой сокращений, но без объяснений. ${btn('Подключить нейросеть','aiSetup()','link inline')}</p>`}`
+}
+function paneCode(){
+return `<p class="small">Сюда вставляют ссылку или код схемы: от Claude или с другого вашего устройства.</p>
+<textarea id="mcode" rows="4" aria-label="Ссылка или код схемы" placeholder="https://…#add=… или код" autocapitalize="off" autocomplete="off" spellcheck="false" oninput="up.code=this.value">${esc(up.code)}</textarea>
+${next('Добавить','mineCode()')}
+<label class="link fileLink">${icon('upload',17)}Загрузить файл схемы<input type="file" aria-label="Файл схемы" accept=".json,.txt,application/json,text/plain" onchange="mineCodeFile(this.files[0]);this.value=''"></label>`
+}
+function mineHome(){
+if(draft)return mineReview()
+let list=mine.list,on=aiReady()
+main.innerHTML=`<div class="title"><h1>Мои схемы</h1></div>
+<div class="cols mineCols"><div class="stack">
+${list.length?`<div class="stack mineList">${list.map(mineRow).join('')}</div>`:''}
+<section class="card stack" id="mineAdd">${heading('upload',list.length?'Добавить схему':'Загрузите первую схему')}
+${list.length?'':'<p>Купили описание у мастерицы или нашли схему в интернете? Загрузите её, и Петелька разложит её на шаги.</p>'}
+<div class="tabs addTabs">${['Фото или PDF','Текст','Код'].map((t,i)=>btn(t,'mineTab('+i+')',i===up.tab?'on':'','aria-pressed="'+(i===up.tab)+'"')).join('')}</div>
+${up.busy?`<div class="busy"><i class="spin"></i><div><b>Нейросеть читает схему</b><span>Обычно это занимает до минуты. Не закрывайте страницу.</span></div></div>${btn('Остановить','mineStop()','outline wide')}`:[paneFiles,paneText,paneCode][up.tab]()}
+${up.err?`<div class="warn soft" role="alert">${icon('info',18)}<div>${up.err}</div></div>`:''}
+${up.raw?`<details class="rawAnswer"><summary>Что ответила нейросеть${icon('down',18)}</summary><pre>${esc(up.raw.slice(0,3000))}</pre></details>`:''}
+</section></div>
+<aside class="stack"><section class="card stack aiCard">${heading('sparkle','Нейросеть')}
+<p class="small">${on?`Подключена: ${esc(aiPresets[ai.preset][0])}, модель ${esc(ai.model)}.`:'Не подключена. Она читает фото и PDF и объясняет каждый шаг.'}</p>
+${btn(icon('key',18)+(on?'Настройки':'Подключить'),'aiSetup()','outline wide')}</section>
+<section class="card stack how">${heading('bulb','Как это работает')}<ol><li>Загрузите схему: фото, PDF или текст.</li><li>Нейросеть разложит её на части и шаги.</li><li>Сверьте разбор с оригиналом.</li><li>Вяжите: один шаг на экране, счётчики и расшифровка сокращений.</li></ol>
+<p class="small">Схемы хранятся только в этом браузере. При разборе нейросетью файл уходит в выбранный сервис.</p></section>
+${btn(icon('book',18)+'Словарь сокращений','go(3)','link')}</aside></div>`
+}
+
+// ---------- Проверка разбора ----------
+function reviewStep(x){
+return `<li${x.warn?' class="shaky"':''}><b>${esc(x.t)}</b><span>${esc(x.big)}</span>${x.d?`<small>${esc(x.d)}</small>`:''}${x.count?`<small>Счётчик: ${x.count.n} × ${unitForms[x.count.unit][0]}</small>`:''}${x.check?`<small>Проверка: ${esc(x.check)}</small>`:''}${x.warn?`<em>${icon('info',15)}${esc(x.warn)}</em>`:''}</li>`
+}
+function mineReview(){
+let {p,total,src,from,partial}=draft,shaky=p.stages.reduce((a,g)=>a+g.steps.filter(x=>x.warn).length,0)
+main.innerHTML=`<div class="title"><h1>Проверьте разбор</h1></div>
+<div class="cols mineCols"><div class="stack">
+${partial?`<div class="warn soft" role="alert">${icon('info',18)}<div><b>Ответ нейросети оборвался.</b> Последние шаги могли потеряться. Сверьте конец схемы или разберите её по частям.</div></div>`:''}
+${p.doubts?.length?`<section class="card stack doubts">${heading('info','Где нейросеть сомневается')}<ul>${p.doubts.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></section>`:''}
+<section class="card stack">
+<div><label for="dtitle">Название</label><input id="dtitle" maxlength="90" value="${esc(p.title)}" oninput="draft.p.title=this.value"></div>
+<div><label>Чем вяжем</label><div class="tabs toolTabs">${[['hook','Крючок'],['needles','Спицы']].map(([k,t])=>btn(icon(k,18)+t,`draftTool('${k}')`,p.tool===k?'on':'','aria-pressed="'+(p.tool===k)+'"')).join('')}</div></div>
+${p.summary?`<p>${esc(p.summary)}</p>`:''}
+<p class="small">${p.stages.length} ${plural(p.stages.length,['часть','части','частей'])}, ${total} ${plural(total,['шаг','шага','шагов'])}${shaky?`, из них ${shaky} с пометкой «сверьте»`:''}</p>
+<p id="err" class="warn"></p>
+${next('Сохранить в мои схемы','mineAdd()')}${btn('Не сохранять','mineDrop()','link')}
+</section>
+${p.stages.map((g,i)=>`<details class="card compact reviewStage"${i?'':' open'}><summary>${icon('rows',22)}<span>${esc(g.name)}</span><small>${g.steps.length}</small>${icon('down',19)}</summary><ol class="review">${g.steps.map(reviewStep).join('')}</ol></details>`).join('')}
+</div>
+<aside class="stack">
+${from==='ai'?tip('Нейросеть может ошибиться в числах и значках. Сверьте с оригиналом первые ряды и число петель в конце рядов. Любой шаг потом можно исправить.','Сверьте с оригиналом'):from==='plain'?tip('Текст разложен по рядам как есть, без объяснений. Сокращения в шагах можно нажимать: откроется расшифровка.','Без нейросети'):tip('Схема пришла готовым кодом. Любой шаг потом можно исправить.','Готовая схема')}
+${src.length?`<section class="card stack">${heading('image','Оригинал')}<div class="thumbs">${src.map((u,i)=>`<div class="thumb">${btn(`<img src="${u}" alt="">`,'mineZoom('+i+')','','aria-label="Увеличить страницу '+(i+1)+'"')}</div>`).join('')}</div></section>`:''}
+</aside></div>`
+}
+function draftTool(k){draft.p.tool=k;mineReview()}
+function mineDrop(){draft=null;mineHome();window.scrollTo(0,0)}
+function mineAdd(){
+let {p,src}=draft,id=Date.now().toString(36)+Math.random().toString(36).slice(2,6)
+p.title=cut(p.title,90)||'Схема без названия'
+mine.list.unshift({id,at:Date.now(),p,st:{stage:0,step:0,n:0,tally:0,shop:[]},orig:src.length})
+let before=mine.cur
+mine.cur=id
+if(!mineKeep()){mine.list.shift();mine.cur=before;return $('#err').textContent='Схема не сохранилась: в браузере закончилось место. Удалите ненужные схемы.'}
+if(src.length)origPut(id,src)
+draft=null;mineClear();up.text=up.size=''
+go(1)
+}
+
+// ---------- Экран «Обзор» ----------
+function mineEmpty(name){
+main.innerHTML=`<div class="title"><h1>${name}</h1></div><section class="card stack narrow"><h2>Схема не выбрана</h2><p>Загрузите схему или откройте одну из сохранённых.</p>${next('К моим схемам','go(0)')}</section>`
+}
+function mineAbout(){
+let x=mineItem()
+if(!x)return mineEmpty('Обзор')
+let p=x.p,own=p.abbr||[],{done,total}=mineProgress(x),facts=[['Инструмент',p.tool==='needles'?'Спицы':'Крючок'],['Размер',p.size],['Плотность',p.gauge],['Источник',p.source],['Шагов',total]].filter(f=>f[1])
+main.innerHTML=`<div class="title"><h1>${esc(p.title)}</h1></div>
+<div class="cols mineCols"><div class="stack">
+<section class="card stack">${p.summary?`<p class="lead">${esc(p.summary)}</p>`:''}
+<div class="facts">${facts.map(([k,v])=>`<div><span>${k}</span><b>${esc(v)}</b></div>`).join('')}</div>
+${next(x.st.finished?'Посмотреть шаги':done?'Продолжить вязать':'Начать вязать','go(2)')}</section>
+${p.materials?.length?`<section class="card stack">${heading('bag','Что понадобится')}<div class="checks">${p.materials.map((m,i)=>{let got=x.st.shop?.includes(i);return btn(`<i class="box">${icon('check',15)}</i><span><b>${esc(m.t)}</b>${esc(m.d||'')}</span>`,'mineBuy('+i+')',got?'got':'','role="checkbox" aria-checked="'+!!got+'"')}).join('')}</div></section>`:''}
+${p.notes?.length?`<section class="card stack">${heading('bulb','С чего начать')}<ul class="notes">${p.notes.map(n=>`<li>${linkTerms(n,p.tool,own)}</li>`).join('')}</ul></section>`:''}
+</div><aside class="stack">
+${p.doubts?.length?`<section class="card stack doubts">${heading('info','Сверьте с оригиналом')}<ul>${p.doubts.map(d=>`<li>${esc(d)}</li>`).join('')}</ul></section>`:''}
+${own.length?`<section class="card stack">${heading('book','Сокращения схемы')}<table class="miniTable abbr">${own.map(([k,v])=>`<tr><td><b>${esc(k)}</b></td><td>${esc(v)}</td></tr>`).join('')}</table>${btn('Весь словарь','go(3)','link')}</section>`:''}
+${x.orig?btn(icon('image',18)+'Оригинал схемы','mineOrig()','outline wide'):''}
+<div class="actions">${btn(icon('copy',17)+'Код схемы','mineShare()','link')}${btn(icon('pen',17)+'Переименовать','mineRename()','link')}${btn(icon('trash',17)+'Удалить','mineDelAsk()','link danger')}</div>
+</aside></div>`
+}
+function mineBuy(i){
+let st=mineItem().st
+st.shop=st.shop?.includes(i)?st.shop.filter(v=>v!==i):[...(st.shop||[]),i]
+mineKeep();mineAbout()
+}
+function mineAbbr(i){let a=mineItem()?.p.abbr?.[i];if(a)popup(esc(a[0]),`<p>${esc(a[1])}</p><p class="small">Так это сокращение объясняет сама схема.</p>`)}
+async function mineShare(){
+let x=mineItem(),link=location.origin+location.pathname+'#add='+await packPattern(x.p)
+popup('Код схемы',`<p class="small">Откройте эту ссылку на другом устройстве или вставьте её там на вкладке «Код». Счётчики и оригинал не переносятся.</p>
+<textarea id="share" rows="5" readonly aria-label="Ссылка на схему" onfocus="this.select()">${esc(link)}</textarea><p id="err" class="small" aria-live="polite"></p>
+${next('Скопировать','mineCopy()')}`)
+}
+async function mineCopy(){
+let field=$('#share'),done=false
+try{await navigator.clipboard.writeText(field.value);done=true}catch{try{field.select();done=document.execCommand('copy')}catch{}}
+$('#err').textContent=done?'Скопировано.':'Не получилось. Выделите текст и скопируйте вручную.'
+}
+function mineRename(){
+popup('Переименовать',`<div><label for="rname">Название</label><input id="rname" maxlength="90" value="${esc(mineItem().p.title)}"></div>${next('Сохранить','mineRenamed()')}`)
+}
+function mineRenamed(){let x=mineItem(),v=cut($('#rname').value,90);if(v)x.p.title=v;mineKeep();dialog.close();render()}
+function mineDelAsk(){popup('Удалить схему?',`<p>«${esc(mineItem().p.title)}» исчезнет с этого устройства вместе со счётчиками и оригиналом.</p>${next('Удалить','mineDel()')}${btn('Отмена','dialog.close()','link')}`)}
+function mineDel(){
+let id=mine.cur
+mine.list=mine.list.filter(x=>x.id!==id);mine.cur=mine.list[0]?.id||''
+mineKeep();origDel(id);go(0)
+}
+
+// ---------- Экран «Вяжу» ----------
+function mineNow(){
+let x=mineItem()
+if(!x)return {}
+let st=x.st,stages=x.p.stages
+st.stage=Math.min(Math.max(0,st.stage|0),stages.length-1)
+let stage=stages[st.stage]
+st.step=Math.min(Math.max(0,st.step|0),stage.steps.length-1)
+let step=stage.steps[st.step],total=step.count?.n||0
+st.n=Math.min(Math.max(0,st.n|0),total)
+return {x,p:x.p,st,stages,stage,step,total,counting:total>0&&st.n<total,final:st.stage===stages.length-1&&st.step===stage.steps.length-1}
+}
+const shorten=(t,n)=>t.length>n?t.slice(0,n-1).trimEnd()+'…':t
+function mineWork(){
+let {x,p,st,stages,stage,step,total,counting,final}=mineNow()
+if(!x)return mineEmpty('Вяжу')
+let own=p.abbr||[],unit=step.count?unitForms[step.count.unit][0]:'',kind=unitForms[step.tally||'row'],size=step.big.length>90?' long':step.big.length>34?' mid':''
+let fix=btn(icon('pen',17)+'Исправить шаг','mineEdit()','link')
+main.innerHTML=`<div class="between"><div class="title"><h1>${esc(p.title)}</h1></div>${btn(icon('repeat',17)+'Сначала','mineResetAsk()','link')}</div>
+${stages.length>1?`<div class="stages" role="tablist" aria-label="Части схемы">${stages.map((g,i)=>btn(`<i>${i<st.stage?icon('check',14):i+1}</i>${esc(g.name)}`,'mineStage('+i+')',i===st.stage?'on':i<st.stage?'done':'',i===st.stage?'aria-current="step"':'')).join('')}</div>`:''}
+<div class="cols swWork mineWork"><div class="stack"><section class="card mint stack control">
+<div class="between"><span class="pill">${stages.length>1?`Часть ${st.stage+1} из ${stages.length} · `:''}шаг ${st.step+1} из ${stage.steps.length}</span>${x.orig?btn(icon('image',17)+'Оригинал','mineOrig()','link'):''}</div>
+<div class="now" aria-live="polite"><h2>${esc(step.t)}</h2><div class="focus${size}">${linkTerms(step.big,p.tool,own)}</div>${step.d?`<p class="explain">${linkTerms(step.d,p.tool,own)}</p>`:''}${step.check?`<p class="checkLine">${icon('check',16)}${esc(step.check)}</p>`:''}</div>
+${step.warn?`<div class="warn soft">${icon('info',18)}<div><b>Сверьте с оригиналом.</b> ${esc(step.warn)}</div></div>`:''}
+${total?`<div class="between"><b>${counting?'Сейчас '+unit+' '+(st.n+1)+' из '+total:'Готово'}</b><strong class="big">${st.n} / ${total}</strong></div><progress value="${st.n}" max="${total}"></progress>`:''}
+${step.tally?`<div class="tally">${btn('−','mineTally(-1)','',(st.tally?'':'disabled ')+'aria-label="Минус один '+kind[0]+'"')}<span><b>${st.tally|0}</b> ${plural(st.tally|0,kind)}</span>${btn('+','mineTally(1)','','aria-label="Плюс один '+kind[0]+'"')}</div>`:''}
+${next(counting?'+1 '+unit:final?'Изделие готово':'Шаг готов','mineTap()')}
+<div class="between">${btn(icon('undo',18)+'Назад','mineBack()','link',!st.stage&&!st.step&&!st.n?'disabled':'')}${counting?btn('Отметить все','mineFill()','link'):fix}</div>
+</section>
+<div class="aux">${counting?fix:'<span></span>'}${wakeToggle()}</div></div>
+<div class="stack">${step.tip?tip(esc(step.tip[1]),esc(step.tip[0])):''}
+<details class="card compact"${innerWidth>780?' open':''}><summary>${icon('rows',25)}<span>Шаги: ${esc(stage.name)}</span>${icon('down',19)}</summary><ol class="stepList">${stage.steps.map((y,i)=>`<li class="${i<st.step?'done':i===st.step?'on':''}">${btn(`<b>${esc(y.t)}</b><span>${esc(shorten(y.big,34))}</span>`,'mineStep('+i+')','')}</li>`).join('')}</ol></details></div></div>`
+let strip=$('.stages'),chip=$('.stages .on')
+if(strip&&chip)strip.scrollLeft=chip.offsetLeft-strip.clientWidth/2+chip.clientWidth/2
+}
+function mineSet(stage,step){let st=mineItem().st;st.stage=stage;st.step=step;st.n=0;st.tally=0;mineKeep();mineWork();window.scrollTo(0,0)}
+function mineStage(i){if(i!==mineItem().st.stage)mineSet(i,0)}
+function mineStep(i){let st=mineItem().st;if(i!==st.step)mineSet(st.stage,i)}
+function mineTap(){
+let {x,st,stage,counting,final}=mineNow()
+if(!x)return
+if(counting){st.n++;buzz(8);keepAwake();mineKeep();mineWork();return}
+buzz([14,50,14])
+if(final){st.finished=true;mineKeep();return popup('Готово!',`<p>Все шаги схемы «${esc(x.p.title)}» пройдены. Закрепите нити и спрячьте концы.</p>${next('К моим схемам','go(0)')}`)}
+if(st.step<stage.steps.length-1)mineSet(st.stage,st.step+1)
+else mineSet(st.stage+1,0)
+}
+function mineFill(){let {st,total}=mineNow();st.n=total;mineKeep();mineWork()}
+function mineTally(d){let st=mineItem().st;st.tally=Math.max(0,(st.tally|0)+d);if(d>0)buzz(8);mineKeep();mineWork()}
+function mineBack(){
+let {x,st,stages}=mineNow()
+if(!x)return
+if(st.n){st.n--;mineKeep();mineWork();return}
+if(st.step)return mineSet(st.stage,st.step-1)
+if(st.stage)mineSet(st.stage-1,stages[st.stage-1].steps.length-1)
+}
+function mineResetAsk(){popup('Начать схему заново?',`<p>Счётчики обнулятся, вы вернётесь к первому шагу. Сама схема и ваши правки сохранятся.</p>${next('Начать с первого шага','mineReset()')}${btn('Отмена','dialog.close()','link')}`)}
+function mineReset(){let st=mineItem().st;st.finished=false;dialog.close();mineSet(0,0)}
+function mineEdit(){
+let {step}=mineNow()
+popup('Исправить шаг',`<p class="small">Нейросеть ошиблась или в схеме опечатка? Поправьте текст по оригиналу.</p>
+<div><label for="et">Название шага</label><input id="et" maxlength="80" value="${esc(step.t)}"></div>
+<div><label for="eb">Что вязать</label><textarea id="eb" rows="3" maxlength="400">${esc(step.big)}</textarea></div>
+<div><label for="ed">Объяснение</label><textarea id="ed" rows="4" maxlength="1500">${esc(step.d||'')}</textarea></div>
+<div class="grid"><div><label for="ec">Сколько повторов</label><input id="ec" inputmode="numeric" maxlength="4" value="${step.count?.n||''}" placeholder="без счётчика"></div><div><label for="ek">Проверка в конце</label><input id="ek" maxlength="200" value="${esc(step.check||'')}" placeholder="24 петли"></div></div>
+<p id="err" class="warn"></p>${next('Сохранить','mineEdited()')}`)
+}
+function mineEdited(){
+let {step,st}=mineNow(),big=cut($('#eb').value,400)
+if(!big)return $('#err').textContent='Впишите, что вязать на этом шаге.'
+step.t=cut($('#et').value,80)||step.t;step.big=big
+for(const [k,id,len,long] of [['d','#ed',1500,1],['check','#ek',200,0]]){let v=(long?cutLong:cut)($(id).value,len);if(v)step[k]=v;else delete step[k]}
+let n=Math.round(Number($('#ec').value))
+if(n>1&&n<=2000){step.count={n,unit:step.count?.unit||'rep'};delete step.tally}else delete step.count
+delete step.warn;st.n=Math.min(st.n,step.count?.n||0)
+mineKeep();dialog.close();mineWork()
+}
+// Hooks from the shared code: a field on the «Словарь» screen changed.
+function mineUpdate(k){if(['ca','cb','cn','cm','ck'].includes(k))convert()}
+
 // Small comforts: the screen stays on while knitting, a short buzz confirms
 // each stitch on phones that support it, and the keyboard works on a computer.
 let awake=true,lock=null,wakeBusy=false
@@ -1848,7 +2787,7 @@ function toggleAwake(){
 awake=!awake
 try{localStorage.setItem('petelka.awake',awake?'1':'0')}catch{}
 keepAwake()
-if(s.page===2)work()
+if(s.page===2)(mode===MINE?mineWork:mode===SWEATER?swWork:work)()
 }
 function buzz(pattern){try{if(navigator.userActivation?.hasBeenActive!==false)navigator.vibrate?.(pattern)}catch{}}
 window.addEventListener('keydown',e=>{
@@ -1857,6 +2796,12 @@ let onButton=e.target.closest('button,summary,a'),space=e.key===' '||e.key==='En
 if(mode===SWEATER&&s.page===2){
 if(space&&!onButton){e.preventDefault();swTap()}
 if(e.key==='Backspace'){e.preventDefault();swBack()}
+return
+}
+if(mode===MINE){
+if(s.page!==2||!mineItem())return
+if(space&&!onButton){e.preventDefault();mineTap()}
+if(e.key==='Backspace'){e.preventDefault();mineBack()}
 return
 }
 if(s.page===2&&$('.control')){

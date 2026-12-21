@@ -115,7 +115,8 @@ return `<section class="stack swBlock"><h2>${icon('book',25)}Приёмы для
 // ---------- Экран «Мерки» ----------
 function swChoice(){
 return `<div class="swatches">${[2,3,1].map(id=>btn('<span class="sampleArt photo'+id+'"></span>'+patterns[id],'changeMode('+id+',true)',id===mode?'chosen':'','aria-pressed="'+(id===mode)+'"')).join('')}</div>
-${btn('<span class="sampleArt art">'+sweaterSvg()+'</span><span><b>Свитер-паутинка</b><small>Проект из кид-мохера: мерки, расчёт, вязание по шагам</small></span>','changeMode('+SWEATER+',true)','project'+(mode===SWEATER?' chosen':''),'aria-pressed="'+(mode===SWEATER)+'"')}`
+${btn('<span class="sampleArt art">'+sweaterSvg()+'</span><span><b>Свитер-паутинка</b><small>Проект из кид-мохера: мерки, расчёт, вязание по шагам</small></span>','changeMode('+SWEATER+',true)','project'+(mode===SWEATER?' chosen':''),'aria-pressed="'+(mode===SWEATER)+'"')}
+${mineCard()}`
 }
 function swForm(){
 main.innerHTML=`<section class="cover swCover"><div class="macro art">${sweaterSvg()}</div><div class="intro">

@@ -14,7 +14,7 @@ def photo(name):
 css=read('style.css')+'\n'+read('studio.css')
 for name in ('crochet','needles','swatches'):
     css=css.replace('@'+name+'@',photo(name))
-js='\n'.join(read(f+'.js') for f in ['main','wool','lessons','knitting','player','work','charts','sweater','extras'])
+js='\n'.join(read(f+'.js') for f in ['main','wool','lessons','knitting','player','work','charts','sweater','dict','mine','extras'])
 # The tab icon is the app icon with rounded corners, inlined so that a saved copy keeps it.
 favicon="data:image/svg+xml;base64,"+b64encode(read('icon.svg').replace('<rect ','<rect rx="112" ').encode()).decode()
 head=f"""<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#faf7f0"><title>{TITLE}</title>
